@@ -1,0 +1,501 @@
+/* Cores e medidas do site */
+:root {
+  --vermelho: #a6192e;
+  --vermelho-escuro: #801324;
+  --vermelho-claro: #fcf2f3;
+
+  --texto: #252a34;
+  --texto-secundario: #555d69;
+  --branco: #ffffff;
+  --fundo-suave: #f5f6f8;
+  --borda: #dce0e6;
+
+  --largura-conteudo: 1120px;
+  --raio: 12px;
+}
+
+/* Configuração geral */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  background: var(--branco);
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: var(--vermelho);
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--vermelho-escuro);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #175fc2;
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: -0.5px;
+}
+
+.container {
+  width: min(var(--largura-conteudo), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* Atalho de acessibilidade */
+.pular-conteudo {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  transform: translateY(-180%);
+  border-radius: 6px;
+  background: var(--branco);
+  color: var(--texto);
+  font-weight: 700;
+}
+
+.pular-conteudo:focus {
+  transform: translateY(0);
+}
+
+/* Aviso de identificação do projeto */
+.aviso-institucional {
+  padding-block: 4px;
+  border-bottom: 1px solid var(--borda);
+  background: var(--fundo-suave);
+  color: var(--texto-secundario);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Cabeçalho e navegação */
+.cabecalho {
+  border-bottom: 1px solid var(--borda);
+  background: var(--branco);
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding-block: 24px;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--texto);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.marca strong {
+  color: var(--vermelho);
+}
+
+.marca-simbolo {
+  color: var(--vermelho);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.navegacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.navegacao a {
+  color: var(--texto-secundario);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navegacao a:hover {
+  color: var(--vermelho);
+  text-decoration: underline;
+}
+
+/* Apresentação */
+.apresentacao {
+  padding-block: 40px 36px;
+  border-bottom: 1px solid var(--borda);
+  background:
+    linear-gradient(
+      120deg,
+      var(--branco) 45%,
+      var(--vermelho-claro) 100%
+    );
+}
+
+.etiqueta {
+  margin-bottom: 18px;
+  color: var(--vermelho);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.apresentacao h1 {
+  max-width: 850px;
+  margin-bottom: 18px;
+  font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+  letter-spacing: -1px;
+}
+
+.apresentacao-texto {
+  max-width: 680px;
+  margin-bottom: 22px;
+  color: var(--texto-secundario);
+  font-size: 1rem;
+}
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.botao-primario {
+  background: var(--vermelho);
+  color: var(--branco);
+}
+
+.botao-primario:not(:disabled):hover {
+  background: var(--vermelho-escuro);
+  color: var(--branco);
+}
+
+.botao-secundario {
+  border-color: var(--borda);
+  background: var(--branco);
+  color: var(--vermelho);
+}
+
+.botao-secundario:not(:disabled):hover {
+  border-color: var(--vermelho);
+  background: var(--vermelho-claro);
+}
+
+.botao:disabled {
+  border-color: var(--borda);
+  background: #edf0f3;
+  color: #626a76;
+  cursor: not-allowed;
+}
+
+/* Busca */
+.secao-busca {
+  padding-block: 40px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.secao-busca h2 {
+  font-size: 1.4rem;
+}
+
+.formulario-busca {
+  max-width: 800px;
+}
+
+.formulario-busca label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.campo-busca {
+  display: flex;
+  gap: 12px;
+}
+
+.campo-busca input {
+  flex: 1;
+  min-width: 0;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 1px solid #b8c0cc;
+  border-radius: 7px;
+  background: var(--branco);
+  color: var(--texto);
+}
+
+.campo-busca input:disabled {
+  background: var(--fundo-suave);
+  color: var(--texto-secundario);
+  cursor: not-allowed;
+}
+
+.campo-busca input::placeholder {
+  color: #626a76;
+  opacity: 1;
+}
+
+.texto-auxiliar {
+  margin-top: 12px;
+  margin-bottom: 0;
+  color: var(--texto-secundario);
+  font-size: 0.85rem;
+}
+
+/* Grupos de cargos */
+.secao-cargos {
+  padding-block: 64px;
+  background: var(--fundo-suave);
+}
+
+.descricao-secao {
+  max-width: 680px;
+  margin-bottom: 12px;
+  color: var(--texto-secundario);
+}
+
+.grade-cargos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.cartao-cargo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 30px;
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--vermelho);
+  border-radius: var(--raio);
+  background: var(--branco);
+}
+
+.categoria-cargo {
+  margin-bottom: 16px;
+  color: var(--texto-secundario);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.cartao-cargo h3 {
+  margin-bottom: 14px;
+  font-size: 1.45rem;
+}
+
+.cartao-cargo p {
+  margin-bottom: 24px;
+  color: var(--texto-secundario);
+}
+
+.cartao-cargo .botao {
+  max-width: 100%;
+  margin-top: auto;
+}
+
+/* Conteúdo educativo */
+.secao-educativa {
+  padding-block: 64px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.secao-educativa .container {
+  padding-left: 28px;
+  border-left: 4px solid var(--vermelho);
+}
+
+.secao-educativa p {
+  max-width: 760px;
+}
+
+/* Sobre o projeto */
+.secao-sobre {
+  padding-block: 64px;
+}
+
+.secao-sobre p {
+  max-width: 800px;
+  color: var(--texto-secundario);
+}
+
+.secao-sobre p:last-child {
+  margin-bottom: 0;
+}
+
+/* Rodapé */
+.rodape {
+  padding-block: 30px;
+  border-top: 1px solid var(--borda);
+  background: var(--fundo-suave);
+}
+
+.rodape-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+}
+
+.rodape p {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 0.8rem;
+}
+
+.rodape strong {
+  color: var(--texto);
+  font-size: 1rem;
+}
+
+/* Ajustes para tablets e janelas menores */
+@media (max-width: 900px) {
+  .cabecalho-conteudo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .navegacao {
+    gap: 16px 24px;
+  }
+
+  .apresentacao {
+    padding-block: 36px;
+  }
+}
+
+/* Ajustes para celular */
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .aviso-institucional {
+    font-size: 0.7rem;
+  }
+
+  .marca {
+    font-size: 1.25rem;
+  }
+
+  .navegacao {
+    gap: 12px 18px;
+  }
+
+  .navegacao a {
+    font-size: 0.8rem;
+  }
+
+  .apresentacao {
+    padding-block: 28px;
+  }
+
+  .apresentacao h1 {
+    letter-spacing: -0.8px;
+  }
+
+  .apresentacao-texto {
+    font-size: 1rem;
+  }
+
+  .campo-busca {
+    flex-direction: column;
+  }
+
+  .grade-cargos {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .cartao-cargo {
+    padding: 24px;
+  }
+
+  .cartao-cargo .botao {
+    width: 100%;
+  }
+
+  .secao-cargos,
+  .secao-educativa,
+  .secao-sobre {
+    padding-block: 44px;
+  }
+
+  .secao-educativa .container {
+    padding-left: 18px;
+  }
+
+  .rodape-conteudo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Preferência por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .botao {
+    transition: none;
+  }
+}
