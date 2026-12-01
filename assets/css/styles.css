@@ -679,3 +679,54 @@ body {
     padding: 32px 20px;
   }
 }
+
+[hidden] {
+  display: none !important;
+}
+
+#lista-candidatos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cartao-candidatura {
+  min-width: 0;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #dce0e6;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.cartao-candidatura h3 {
+  margin: 0 0 12px;
+  color: #252a34;
+  font-size: 1.125rem;
+}
+
+.cartao-candidatura p {
+  margin: 0 0 16px;
+  color: #555d69;
+}
+
+.resultado-candidatura {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #f0f1f4;
+  color: #3e4652;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.resultado-eleito {
+  background: #e8f3ec;
+  color: #245c39;
+}
+
+@media (max-width: 700px) {
+  #lista-candidatos {
+    grid-template-columns: 1fr;
+  }
+}

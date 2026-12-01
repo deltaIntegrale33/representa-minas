@@ -1,63 +1,289 @@
 "use strict";
 
-const categorias = {
+const cargos = {
   governo: {
     titulo: "Governo de Minas",
     descricao:
-      "Candidaturas a governador e vice-governador de Minas Gerais."
+      "Candidaturas a governador e vice-governador de Minas Gerais.",
   },
-
   senado: {
     titulo: "Senado",
     descricao:
-      "Candidaturas ao Senado por Minas Gerais nas eleições de 2026."
+      "Candidaturas ao Senado por Minas Gerais nas eleições de 2026.",
+    arquivo: "dados/senado-2026.json",
   },
-
   "deputado-federal": {
     titulo: "Câmara dos Deputados",
     descricao:
-      "Candidaturas a deputado federal por Minas Gerais."
+      "Candidaturas a deputado federal por Minas Gerais.",
   },
-
   "deputado-estadual": {
     titulo: "Assembleia de Minas",
     descricao:
-      "Candidaturas a deputado estadual por Minas Gerais."
-  }
+      "Candidaturas a deputado estadual por Minas Gerais.",
+  },
 };
 
-const parametros = new URLSearchParams(window.location.search);
-const cargo = parametros.get("cargo");
+const elementos = {
+  titulo: document.getElementById("titulo-cargo"),
+  descricao: document.getElementById("descricao-cargo"),
+  filtros: document.getElementById("secao-filtros"),
+  avisoFiltros: document.getElementById("aviso-filtros"),
+  nome: document.getElementById("filtro-nome"),
+  partido: document.getElementById("filtro-partido"),
+  resultado: document.getElementById("filtro-resultado"),
+  resumo: document.getElementById("resumo-resultados"),
+  lista: document.getElementById("lista-candidatos"),
+  estado: document.getElementById("estado-listagem"),
+  tituloEstado: document.getElementById("titulo-estado"),
+  descricaoEstado: document.getElementById("descricao-estado"),
+};
 
-const categoriaValida =
-  cargo !== null &&
-  Object.prototype.hasOwnProperty.call(categorias, cargo);
+let candidaturas = [];
 
-if (categoriaValida) {
-  const categoria = categorias[cargo];
-
-  document.title = `${categoria.titulo} — Representa Minas`;
-
-  document.getElementById("titulo-cargo").textContent =
-    categoria.titulo;
-
-  document.getElementById("descricao-cargo").textContent =
-    categoria.descricao;
-
-  document.getElementById("secao-filtros").hidden = false;
-
-  document.getElementById("titulo-estado").textContent =
-    "Dados ainda não disponíveis";
-
-  document.getElementById("descricao-estado").textContent =
-    "A ausência de registros nesta tela não significa que não existam candidaturas.";
-} else if (cargo !== null) {
-  document.getElementById("titulo-cargo").textContent =
-    "Categoria não encontrada";
-
-  document.getElementById("descricao-cargo").textContent =
-    "O cargo informado no endereço não corresponde a uma categoria do portal.";
-
-  document.getElementById("titulo-estado").textContent =
-    "Escolha uma categoria válida";
+function normalizar(texto) {
+  return String(texto ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("pt-BR")
+    .trim();
 }
+
+function mostrarEstado(titulo, descricao) {
+  elementos.estado.hidden = false;
+  elementos.tituloEstado.textContent = titulo;
+  elementos.descricaoEstado.textContent = descricao;
+}
+
+function habilitarFiltros(habilitar) {
+  elementos.filtros
+    .querySelectorAll("fieldset, input, select, button")
+    .forEach((campo) => {
+      campo.disabled = !habilitar;
+    });
+}
+
+function criarParagrafo(texto) {
+  const paragrafo = document.createElement("p");
+  paragrafo.textContent = texto;
+  return paragrafo;
+}
+
+function criarCartao(candidatura) {
+  const cartao = document.createElement("article");
+  cartao.className = "cartao-candidatura";
+
+  const titulo = document.createElement("h3");
+  titulo.textContent =
+    candidatura.nomeUrna || candidatura.nome || "Nome não informado";
+
+  const partido = candidatura.partido || "Partido não informado";
+  const numero = candidatura.numero || "Não informado";
+
+  const resultado = document.createElement("span");
+  resultado.className = "resultado-candidatura";
+  resultado.textContent =
+    candidatura.resultado || "Sem resultado informado";
+
+  if (candidatura.grupoResultado === "eleitos") {
+    resultado.classList.add("resultado-eleito");
+  }
+
+  cartao.append(
+    titulo,
+    criarParagrafo(`${partido} · Número: ${numero}`),
+    resultado,
+  );
+
+  return cartao;
+}
+
+function preencherPartidos() {
+  elementos.partido.replaceChildren(new Option("Todos os partidos", ""));
+
+  const partidos = [
+    ...new Set(
+      candidaturas
+        .map((candidatura) => candidatura.partido)
+        .filter(Boolean),
+    ),
+  ].sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+  for (const partido of partidos) {
+    elementos.partido.add(new Option(partido, partido));
+  }
+}
+
+function aplicarFiltros() {
+  const nome = normalizar(elementos.nome.value);
+  const partido = elementos.partido.value;
+  const resultado = elementos.resultado.value;
+
+  const filtradas = candidaturas.filter((candidatura) => {
+    const correspondeNome =
+      normalizar(candidatura.nomeUrna).includes(nome) ||
+      normalizar(candidatura.nome).includes(nome);
+
+    const correspondePartido =
+      !partido || candidatura.partido === partido;
+
+    const correspondeResultado =
+      resultado === "todos" ||
+      candidatura.grupoResultado === resultado;
+
+    return correspondeNome && correspondePartido && correspondeResultado;
+  });
+
+  filtradas.sort((a, b) => {
+    const prioridadeA = a.grupoResultado === "eleitos" ? 0 : 1;
+    const prioridadeB = b.grupoResultado === "eleitos" ? 0 : 1;
+
+    return (
+      prioridadeA - prioridadeB ||
+      (a.nomeUrna || a.nome || "").localeCompare(
+        b.nomeUrna || b.nome || "",
+        "pt-BR",
+      )
+    );
+  });
+
+  const fragmento = document.createDocumentFragment();
+
+  for (const candidatura of filtradas) {
+    fragmento.append(criarCartao(candidatura));
+  }
+
+  elementos.lista.replaceChildren(fragmento);
+  elementos.resumo.textContent =
+    `Exibindo ${filtradas.length} de ${candidaturas.length} candidaturas.`;
+
+  if (filtradas.length === 0) {
+    mostrarEstado(
+      "Nenhuma candidatura encontrada",
+      "Altere os filtros ou use “Limpar filtros” para refazer a consulta.",
+    );
+  } else {
+    elementos.estado.hidden = true;
+  }
+}
+
+function configurarFiltros() {
+  elementos.nome.addEventListener("input", aplicarFiltros);
+  elementos.partido.addEventListener("change", aplicarFiltros);
+  elementos.resultado.addEventListener("change", aplicarFiltros);
+
+  const botaoLimpar = elementos.filtros.querySelector(
+    'button[type="reset"]',
+  );
+
+  if (botaoLimpar) {
+    botaoLimpar.addEventListener("click", (evento) => {
+      evento.preventDefault();
+      elementos.nome.value = "";
+      elementos.partido.value = "";
+      elementos.resultado.value = "eleitos";
+      aplicarFiltros();
+    });
+  }
+
+  const formulario = elementos.nome.closest("form");
+
+  if (formulario) {
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      aplicarFiltros();
+    });
+  }
+}
+
+async function iniciar() {
+  const parametro = new URLSearchParams(window.location.search).get("cargo");
+
+  elementos.lista.replaceChildren();
+  habilitarFiltros(false);
+
+  if (!Object.prototype.hasOwnProperty.call(cargos, parametro)) {
+    elementos.filtros.hidden = true;
+    elementos.titulo.textContent = "Candidaturas";
+    elementos.descricao.textContent =
+      "Escolha um cargo na página inicial para consultar as candidaturas.";
+    elementos.resumo.textContent = "Nenhuma base carregada.";
+
+    mostrarEstado(
+      "Selecione um cargo",
+      "Volte à página inicial e escolha um dos quatro grupos.",
+    );
+    return;
+  }
+
+  const cargo = cargos[parametro];
+
+  document.title = `${cargo.titulo} — Representa Minas`;
+  elementos.titulo.textContent = cargo.titulo;
+  elementos.descricao.textContent = cargo.descricao;
+  elementos.filtros.hidden = false;
+
+  if (!cargo.arquivo) {
+    elementos.avisoFiltros.textContent =
+      "Os filtros estarão disponíveis quando os dados forem carregados.";
+    elementos.resumo.textContent = "Nenhuma base carregada.";
+
+    mostrarEstado(
+      "Dados ainda não disponíveis",
+      "A base deste cargo ainda não foi adicionada ao site.",
+    );
+    return;
+  }
+
+  elementos.avisoFiltros.textContent = "Carregando filtros.";
+  elementos.resumo.textContent = "Carregando candidaturas.";
+  mostrarEstado("Carregando dados", "Aguarde a leitura da base.");
+
+  try {
+    const resposta = await fetch(cargo.arquivo);
+
+    if (!resposta.ok) {
+      throw new Error(`Falha ao carregar a base: HTTP ${resposta.status}`);
+    }
+
+    const dados = await resposta.json();
+
+    if (
+      dados.ano !== 2026 ||
+      dados.uf !== "MG" ||
+      dados.cargo !== parametro ||
+      !Array.isArray(dados.candidaturas)
+    ) {
+      throw new Error("O arquivo não corresponde à base esperada.");
+    }
+
+    candidaturas = dados.candidaturas;
+
+    preencherPartidos();
+    configurarFiltros();
+
+    elementos.nome.value = "";
+    elementos.partido.value = "";
+    elementos.resultado.value = "eleitos";
+
+    elementos.avisoFiltros.textContent =
+      "Combine os filtros. Registros sem resultado informado aparecem " +
+      "em “Outras situações” ou “Todos”.";
+
+    habilitarFiltros(true);
+    aplicarFiltros();
+  } catch (erro) {
+    console.error(erro);
+    habilitarFiltros(false);
+    elementos.avisoFiltros.textContent = "Filtros indisponíveis.";
+    elementos.resumo.textContent = "Não foi possível carregar a base.";
+
+    mostrarEstado(
+      "Não foi possível carregar os dados",
+      "Abra o site pelo servidor local e confira se o arquivo " +
+      "dados/senado-2026.json existe. Depois, atualize a página.",
+    );
+  }
+}
+
+iniciar();
