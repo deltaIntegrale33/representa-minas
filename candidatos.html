@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Consulte as candidaturas de Minas Gerais nas eleições de 2026 por cargo e resultado eleitoral."
+  >
+
+  <title>Candidaturas — Representa Minas</title>
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/candidatos.js" defer></script>
+</head>
+
+<body>
+  <a class="pular-conteudo" href="#conteudo">
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="aviso-institucional">
+    <div class="container">
+      Projeto independente — sem vínculo com órgãos eleitorais
+    </div>
+  </div>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a class="marca" href="index.html" aria-label="Representa Minas — início">
+        <span class="marca-simbolo" aria-hidden="true">△</span>
+        <span>Representa <strong>Minas</strong></span>
+      </a>
+
+      <nav class="navegacao" aria-label="Navegação principal">
+        <a href="index.html#cargos">Explorar candidaturas</a>
+        <a href="index.html#entenda">Entenda os cargos</a>
+        <a href="index.html#sobre">Sobre o projeto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="pagina-candidatos">
+    <div class="container">
+      <a class="link-voltar" href="index.html#cargos">
+        ← Voltar aos cargos
+      </a>
+
+      <section class="titulo-listagem" aria-labelledby="titulo-cargo">
+        <p class="etiqueta">MINAS GERAIS · ELEIÇÕES 2026</p>
+
+        <h1 id="titulo-cargo">Candidaturas</h1>
+
+        <p id="descricao-cargo">
+          Escolha um cargo na página inicial para consultar as candidaturas.
+        </p>
+      </section>
+
+      <section
+        id="secao-filtros"
+        class="painel-filtros"
+        aria-labelledby="titulo-filtros"
+        hidden
+      >
+        <h2 id="titulo-filtros">Filtrar candidaturas</h2>
+
+        <p id="aviso-filtros" class="texto-auxiliar">
+          Ativar Depois
+        </p>
+
+        <form>
+          <fieldset
+            class="campos-filtros"
+            aria-describedby="aviso-filtros"
+            disabled
+          >
+            <legend class="somente-leitor">
+              Critérios de pesquisa
+            </legend>
+
+            <div class="campo-filtro">
+              <label for="filtro-nome">Nome</label>
+              <input
+                id="filtro-nome"
+                name="nome"
+                type="search"
+                placeholder="Digite um nome"
+              >
+            </div>
+
+            <div class="campo-filtro">
+              <label for="filtro-partido">Partido na eleição</label>
+              <select id="filtro-partido" name="partido">
+                <option value="">Todos os partidos</option>
+              </select>
+            </div>
+
+            <div class="campo-filtro">
+              <label for="filtro-resultado">Resultado eleitoral</label>
+              <select id="filtro-resultado" name="resultado">
+                <option value="eleitos" selected>Eleitos</option>
+                <option value="nao-eleitos">Não eleitos</option>
+                <option value="suplentes">Suplentes</option>
+                <option value="outras-situacoes">Outras situações</option>
+                <option value="todos">Todos</option>
+              </select>
+            </div>
+
+            <button class="botao botao-secundario" type="reset">
+              Limpar filtros
+            </button>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="secao-resultados" aria-labelledby="titulo-resultados">
+        <h2 id="titulo-resultados">Consulta de candidaturas</h2>
+
+        <p id="resumo-resultados" class="texto-auxiliar" role="status">
+          Nenhuma base carregada.
+        </p>
+
+        <div id="lista-candidatos" class="lista-candidatos"></div>
+
+        <div id="estado-listagem" class="estado-listagem">
+          <h3 id="titulo-estado">Selecione um cargo</h3>
+
+          <p id="descricao-estado">
+            Volte à página inicial e escolha um dos quatro grupos.
+          </p>
+
+          <a class="botao botao-secundario" href="index.html#cargos">
+            Escolher cargo
+          </a>
+        </div>
+      </section>
+
+      <noscript>
+        <p>
+          Ativar js
+        </p>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <p><strong>Representa Minas</strong></p>
+      <p>Projeto independente e apartidário.</p>
+      <p>
+        <a href="index.html#sobre">Sobre o projeto</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
