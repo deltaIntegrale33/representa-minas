@@ -10,6 +10,8 @@ CARGOS = {
     "SENADOR": "senado",
     "DEPUTADO FEDERAL": "deputado-federal",
     "DEPUTADO ESTADUAL": "deputado-estadual",
+    "GOVERNADOR": "governo",
+    "VICE-GOVERNADOR": "governo",
 }
 
 GRUPOS_RESULTADO = {
@@ -43,9 +45,13 @@ def limpar(valor):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Importa candidaturas legislativas de MG em 2026."
+        description="Importa candidaturas de Minas Gerais em 2026."
     )
-    parser.add_argument("arquivo", type=Path, help="Caminho do CSV original.")
+    parser.add_argument(
+        "arquivo",
+        type=Path,
+        help="Caminho do CSV original.",
+    )
     args = parser.parse_args()
 
     if not args.arquivo.is_file():
@@ -72,8 +78,9 @@ def main():
         )
 
     bases = {cargo: [] for cargo in CARGOS.values()}
-    geracoes = {cargo: set() for cargo in CARGOS.values()}
+    geracoes = {cargo: set() for cargo in bases}
     identificadores = set()
+    contagem_cargos = Counter()
 
     for numero, registro in enumerate(leitor, start=1):
         if None in registro or any(
@@ -95,16 +102,22 @@ def main():
         if registro["NR_TURNO"].strip() != "1":
             parser.error(
                 f"Turno inesperado no registro {numero}: "
-                f"{registro['NR_TURNO']}"
+                f"{registro['NR_TURNO']}. "
+                "Esta versão do importador aceita apenas registros "
+                "do primeiro turno. Nenhum JSON foi atualizado."
             )
 
         identificador = limpar(registro["SQ_CANDIDATO"])
 
         if identificador is None:
-            parser.error(f"Identificador ausente no registro {numero}.")
+            parser.error(
+                f"Identificador ausente no registro {numero}."
+            )
 
         if identificador in identificadores:
-            parser.error(f"Identificador repetido: {identificador}")
+            parser.error(
+                f"Identificador repetido: {identificador}"
+            )
 
         identificadores.add(identificador)
 
@@ -117,6 +130,7 @@ def main():
                 "ano": 2026,
                 "uf": "MG",
                 "cargo": cargo,
+                "cargoDescricao": cargo_original,
                 "turno": 1,
                 "numero": limpar(registro["NR_CANDIDATO"]),
                 "nome": limpar(registro["NM_CANDIDATO"]),
@@ -124,10 +138,13 @@ def main():
                 "partido": limpar(registro["SG_PARTIDO"]),
                 "resultado": resultado,
                 "grupoResultado": GRUPOS_RESULTADO.get(
-                    resultado, "outras-situacoes"
+                    resultado,
+                    "outras-situacoes",
                 ),
             }
         )
+
+        contagem_cargos[cargo_original] += 1
 
         geracoes[cargo].add(
             (
@@ -136,9 +153,12 @@ def main():
             )
         )
 
-    for cargo, candidaturas in bases.items():
-        if not candidaturas:
-            parser.error(f"Nenhuma candidatura encontrada para {cargo}.")
+    for cargo_original in CARGOS:
+        if contagem_cargos[cargo_original] == 0:
+            parser.error(
+                "Nenhuma candidatura encontrada para "
+                f"{cargo_original}."
+            )
 
     pasta_dados = Path(__file__).resolve().parent.parent / "dados"
     pasta_dados.mkdir(parents=True, exist_ok=True)
@@ -170,7 +190,11 @@ def main():
 
         destino = pasta_dados / f"{cargo}-2026.json"
         destino.write_text(
-            json.dumps(dados, ensure_ascii=False, indent=2) + "\n",
+            json.dumps(
+                dados,
+                ensure_ascii=False,
+                indent=2,
+            ) + "\n",
             encoding="utf-8",
         )
 
@@ -184,6 +208,16 @@ def main():
 
         for grupo, quantidade in sorted(contagem.items()):
             print(f"  {grupo}: {quantidade}")
+
+        if cargo == "governo":
+            print("Por cargo:")
+
+            for cargo_original in (
+                "GOVERNADOR",
+                "VICE-GOVERNADOR",
+            ):
+                quantidade = contagem_cargos[cargo_original]
+                print(f"  {cargo_original}: {quantidade}")
 
 
 if __name__ == "__main__":

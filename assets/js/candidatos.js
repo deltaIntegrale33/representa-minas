@@ -4,7 +4,8 @@ const cargos = {
   governo: {
     titulo: "Governo de Minas",
     descricao:
-      "Candidaturas a governador e vice-governador de Minas Gerais.",
+      "Candidaturas a governador e vice-governador de Minas Gerais nas eleições de 2026.",
+    arquivo: "dados/governo-2026.json",
   },
   senado: {
     titulo: "Senado",
@@ -110,6 +111,27 @@ function criarCartao(candidatura) {
     resultado,
   );
 
+  if (candidatura.cargo === "governo") {
+    const descricaoCargo = document.createElement("p");
+
+    const nomesCargos = {
+      GOVERNADOR: "Governador",
+      "VICE-GOVERNADOR": "Vice-governador",
+    };
+
+    descricaoCargo.textContent =
+      nomesCargos[candidatura.cargoDescricao] ||
+      candidatura.cargoDescricao ||
+      "Cargo não informado";
+
+    const tituloCartao = cartao.querySelector("h3");
+
+  if (tituloCartao) {
+      tituloCartao.insertAdjacentElement("afterend", descricaoCargo);
+    } else {
+      cartao.prepend(descricaoCargo);
+    }
+  }
   return cartao;
 }
 
