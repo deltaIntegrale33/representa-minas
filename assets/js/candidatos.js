@@ -15,12 +15,14 @@ const cargos = {
   "deputado-federal": {
     titulo: "Câmara dos Deputados",
     descricao:
-      "Candidaturas a deputado federal por Minas Gerais.",
+      "Candidaturas a deputado federal por Minas Gerais nas eleições de 2026.",
+    arquivo: "dados/deputado-federal-2026.json",
   },
   "deputado-estadual": {
     titulo: "Assembleia de Minas",
     descricao:
-      "Candidaturas a deputado estadual por Minas Gerais.",
+      "Candidaturas a deputado estadual por Minas Gerais nas eleições de 2026.",
+    arquivo: "dados/deputado-estadual-2026.json",
   },
 };
 
@@ -83,7 +85,9 @@ function criarCartao(candidatura) {
   const resultado = document.createElement("span");
   resultado.className = "resultado-candidatura";
   resultado.textContent =
-    candidatura.resultado || "Sem resultado informado";
+  candidatura.resultado === "ELEITO POR QP"
+    ? "ELEITO POR QUOCIENTE PARTIDARIO"
+    : candidatura.resultado || "Sem resultado informado";
 
   if (candidatura.grupoResultado === "eleitos") {
     resultado.classList.add("resultado-eleito");
