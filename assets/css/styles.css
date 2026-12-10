@@ -568,6 +568,21 @@ input:focus-visible,
   color: var(--texto-secundario);
 }
 
+/* Paginação */
+.paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+#indicador-pagina {
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+}
+S
 /* Rodapé */
 .rodape {
   padding-block: 30px;

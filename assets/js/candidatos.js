@@ -42,6 +42,17 @@ const elementos = {
 };
 
 let candidaturas = [];
+let candidaturasFiltradas = [];
+let paginaAtual = 1;
+
+const ITENS_POR_PAGINA = 20;
+
+const paginacao = {
+  painel: document.getElementById("paginacao"),
+  anterior: document.getElementById("pagina-anterior"),
+  proxima: document.getElementById("pagina-proxima"),
+  indicador: document.getElementById("indicador-pagina"),
+};
 
 function normalizar(texto) {
   return String(texto ?? "")
@@ -123,7 +134,7 @@ function aplicarFiltros() {
   const partido = elementos.partido.value;
   const resultado = elementos.resultado.value;
 
-  const filtradas = candidaturas.filter((candidatura) => {
+  candidaturasFiltradas = candidaturas.filter((candidatura) => {
     const correspondeNome =
       normalizar(candidatura.nomeUrna).includes(nome) ||
       normalizar(candidatura.nome).includes(nome);
@@ -138,7 +149,7 @@ function aplicarFiltros() {
     return correspondeNome && correspondePartido && correspondeResultado;
   });
 
-  filtradas.sort((a, b) => {
+  candidaturasFiltradas.sort((a, b) => {
     const prioridadeA = a.grupoResultado === "eleitos" ? 0 : 1;
     const prioridadeB = b.grupoResultado === "eleitos" ? 0 : 1;
 
@@ -151,24 +162,86 @@ function aplicarFiltros() {
     );
   });
 
-  const fragmento = document.createDocumentFragment();
+  paginaAtual = 1;
+  renderizarPagina();
+}
 
-  for (const candidatura of filtradas) {
-    fragmento.append(criarCartao(candidatura));
-  }
+function renderizarPagina() {
+  const total = candidaturasFiltradas.length;
 
-  elementos.lista.replaceChildren(fragmento);
-  elementos.resumo.textContent =
-    `Exibindo ${filtradas.length} de ${candidaturas.length} candidaturas.`;
+  if (total === 0) {
+    elementos.lista.replaceChildren();
+    elementos.resumo.textContent =
+      `Nenhuma candidatura encontrada entre ${candidaturas.length} registros.`;
 
-  if (filtradas.length === 0) {
+    paginacao.painel.hidden = true;
+    paginacao.indicador.textContent = "";
+    paginacao.anterior.disabled = true;
+    paginacao.proxima.disabled = true;
+
     mostrarEstado(
       "Nenhuma candidatura encontrada",
       "Altere os filtros ou use “Limpar filtros” para refazer a consulta.",
     );
-  } else {
-    elementos.estado.hidden = true;
+    return;
   }
+
+  const totalPaginas = Math.ceil(total / ITENS_POR_PAGINA);
+  paginaAtual = Math.max(1, Math.min(paginaAtual, totalPaginas));
+
+  const inicio = (paginaAtual - 1) * ITENS_POR_PAGINA;
+  const fim = Math.min(inicio + ITENS_POR_PAGINA, total);
+
+  const fragmento = document.createDocumentFragment();
+
+  for (const candidatura of candidaturasFiltradas.slice(inicio, fim)) {
+    fragmento.append(criarCartao(candidatura));
+  }
+
+  elementos.lista.replaceChildren(fragmento);
+  elementos.estado.hidden = true;
+
+  elementos.resumo.textContent =
+    `Exibindo ${inicio + 1}–${fim} de ${total} candidaturas encontradas. ` +
+    `Total da base: ${candidaturas.length}.`;
+
+  paginacao.painel.hidden = totalPaginas <= 1;
+  paginacao.indicador.textContent =
+    `Página ${paginaAtual} de ${totalPaginas}`;
+
+  paginacao.anterior.disabled = paginaAtual === 1;
+  paginacao.proxima.disabled = paginaAtual === totalPaginas;
+}
+
+function mudarPagina(deslocamento) {
+  const totalPaginas = Math.ceil(
+    candidaturasFiltradas.length / ITENS_POR_PAGINA,
+  );
+  const destino = paginaAtual + deslocamento;
+
+  if (destino < 1 || destino > totalPaginas) {
+    return;
+  }
+
+  paginaAtual = destino;
+  renderizarPagina();
+
+  elementos.resumo.setAttribute("tabindex", "-1");
+  elementos.resumo.focus({ preventScroll: true });
+  elementos.resumo.scrollIntoView({
+    behavior: "instant",
+    block: "start",
+  });
+}
+
+function configurarPaginacao() {
+  paginacao.anterior.addEventListener("click", () => {
+    mudarPagina(-1);
+  });
+
+  paginacao.proxima.addEventListener("click", () => {
+    mudarPagina(1);
+  });
 }
 
 function configurarFiltros() {
@@ -265,6 +338,7 @@ async function iniciar() {
 
     preencherPartidos();
     configurarFiltros();
+    configurarPaginacao();
 
     elementos.nome.value = "";
     elementos.partido.value = "";

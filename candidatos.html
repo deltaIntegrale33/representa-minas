@@ -122,6 +122,33 @@
         </p>
 
         <div id="lista-candidatos" class="lista-candidatos"></div>
+        <nav
+          id="paginacao"
+          class="paginacao"
+          aria-label="Páginas de candidaturas"
+          hidden
+        >
+          <button
+            id="pagina-anterior"
+            class="botao botao-secundario"
+            type="button"
+            aria-controls="lista-candidatos"
+          >
+            Anterior
+          </button>
+
+          <span id="indicador-pagina" aria-live="polite"></span>
+
+          <button
+            id="pagina-proxima"
+            class="botao botao-secundario"
+            type="button"
+            aria-controls="lista-candidatos"
+          >
+            Próxima
+          </button>
+          </nav>
+        
 
         <div id="estado-listagem" class="estado-listagem">
           <h3 id="titulo-estado">Selecione um cargo</h3>
