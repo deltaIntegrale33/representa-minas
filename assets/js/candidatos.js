@@ -42,12 +42,6 @@ const elementos = {
   descricaoEstado: document.getElementById("descricao-estado"),
 };
 
-let candidaturas = [];
-let candidaturasFiltradas = [];
-let paginaAtual = 1;
-
-const ITENS_POR_PAGINA = 20;
-
 const paginacao = {
   painel: document.getElementById("paginacao"),
   anterior: document.getElementById("pagina-anterior"),
@@ -55,12 +49,75 @@ const paginacao = {
   indicador: document.getElementById("indicador-pagina"),
 };
 
+const ITENS_POR_PAGINA = 20;
+
+const cargoSelecionado = new URLSearchParams(
+  window.location.search
+).get("cargo");
+
+let candidaturas = [];
+let candidaturasFiltradas = [];
+let paginaAtual = 1;
+
 function normalizar(texto) {
   return String(texto ?? "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase("pt-BR")
     .trim();
+}
+
+function obterParametrosConsulta() {
+  const parametros = new URLSearchParams({
+    cargo: cargoSelecionado,
+    resultado: elementos.resultado.value,
+    pagina: String(paginaAtual),
+  });
+
+  if (elementos.nome.value) {
+    parametros.set("nome", elementos.nome.value);
+  }
+
+  if (elementos.partido.value) {
+    parametros.set("partido", elementos.partido.value);
+  }
+
+  return parametros;
+}
+
+function atualizarUrlConsulta() {
+  const url = new URL(window.location.href);
+  url.search = obterParametrosConsulta().toString();
+
+  if (url.href !== window.location.href) {
+    window.history.replaceState(null, "", url);
+  }
+}
+
+function restaurarConsulta() {
+  const parametros = new URLSearchParams(window.location.search);
+
+  elementos.nome.value = parametros.get("nome") || "";
+
+  const partido = parametros.get("partido") || "";
+  const partidoExiste = Array.from(elementos.partido.options).some(
+    (opcao) => opcao.value === partido
+  );
+
+  elementos.partido.value = partidoExiste ? partido : "";
+
+  const resultado = parametros.get("resultado") || "eleitos";
+  const resultadoExiste = Array.from(elementos.resultado.options).some(
+    (opcao) => opcao.value === resultado
+  );
+
+  elementos.resultado.value = resultadoExiste ? resultado : "eleitos";
+
+  const pagina = Number(parametros.get("pagina"));
+
+  aplicarFiltros(
+    Number.isSafeInteger(pagina) && pagina > 0 ? pagina : 1
+  );
 }
 
 function mostrarEstado(titulo, descricao) {
@@ -87,88 +144,78 @@ function criarCartao(candidatura) {
   const cartao = document.createElement("article");
   cartao.className = "cartao-candidatura";
 
-  const titulo = document.createElement("h3");
-  titulo.textContent =
+  const nome =
     candidatura.nomeUrna || candidatura.nome || "Nome não informado";
 
-  const partido = candidatura.partido || "Partido não informado";
-  const numero = candidatura.numero || "Não informado";
-
-  const resultado = document.createElement("span");
-  resultado.className = "resultado-candidatura";
-  resultado.textContent =
-  candidatura.resultado === "ELEITO POR QP"
-    ? "ELEITO POR QUOCIENTE PARTIDARIO"
-    : candidatura.resultado || "Sem resultado informado";
-
-  if (candidatura.grupoResultado === "eleitos") {
-    resultado.classList.add("resultado-eleito");
-  }
-
-  cartao.append(
-    titulo,
-    criarParagrafo(`${partido} · Número: ${numero}`),
-    resultado,
-  );
+  const titulo = document.createElement("h3");
+  titulo.textContent = nome;
+  cartao.append(titulo);
 
   if (candidatura.cargo === "governo") {
-    const descricaoCargo = document.createElement("p");
-
     const nomesCargos = {
       GOVERNADOR: "Governador",
       "VICE-GOVERNADOR": "Vice-governador",
     };
 
-    descricaoCargo.textContent =
+    const descricaoCargo =
       nomesCargos[candidatura.cargoDescricao] ||
       candidatura.cargoDescricao ||
       "Cargo não informado";
 
-    const tituloCartao = cartao.querySelector("h3");
-
-  if (tituloCartao) {
-      tituloCartao.insertAdjacentElement("afterend", descricaoCargo);
-    } else {
-      cartao.prepend(descricaoCargo);
-    }
+    cartao.append(criarParagrafo(descricaoCargo));
   }
+
+  const partido = candidatura.partido || "Partido não informado";
+  const numero = candidatura.numero || "Não informado";
+
+  cartao.append(criarParagrafo(`${partido} · Número: ${numero}`));
+
+  const resultado = document.createElement("span");
+  resultado.className = "resultado-candidatura";
+
+  resultado.textContent =
+    candidatura.resultado === "ELEITO POR QP"
+      ? "Eleito por quociente partidário"
+      : candidatura.resultado || "Sem resultado informado";
+
+  if (candidatura.grupoResultado === "eleitos") {
+    resultado.classList.add("resultado-eleito");
+  }
+
+  cartao.append(resultado);
+
+  const parametrosDetalhes = obterParametrosConsulta();
+  parametrosDetalhes.set("cargo", candidatura.cargo);
+  parametrosDetalhes.set("id", candidatura.id);
+
   const linkDetalhes = document.createElement("a");
-
-  const parametrosDetalhes = new URLSearchParams({
-    cargo: candidatura.cargo,
-    id: candidatura.id,
-  });
-
   linkDetalhes.href =
     `candidato.html?${parametrosDetalhes.toString()}`;
 
   linkDetalhes.className = "botao botao-secundario";
   linkDetalhes.textContent = "Ver detalhes";
-
   linkDetalhes.setAttribute(
     "aria-label",
-    `Ver detalhes de ${
-      candidatura.nomeUrna ||
-      candidatura.nome ||
-      "candidatura sem nome informado"
-    }`
+    `Ver detalhes de ${nome}`
   );
 
   const areaDetalhes = document.createElement("div");
   areaDetalhes.append(linkDetalhes);
   cartao.append(areaDetalhes);
-  
+
   return cartao;
 }
 
 function preencherPartidos() {
-  elementos.partido.replaceChildren(new Option("Todos os partidos", ""));
+  elementos.partido.replaceChildren(
+    new Option("Todos os partidos", "")
+  );
 
   const partidos = [
     ...new Set(
       candidaturas
         .map((candidatura) => candidatura.partido)
-        .filter(Boolean),
+        .filter(Boolean)
     ),
   ].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
@@ -177,7 +224,7 @@ function preencherPartidos() {
   }
 }
 
-function aplicarFiltros() {
+function aplicarFiltros(paginaDesejada = 1) {
   const nome = normalizar(elementos.nome.value);
   const partido = elementos.partido.value;
   const resultado = elementos.resultado.value;
@@ -205,12 +252,16 @@ function aplicarFiltros() {
       prioridadeA - prioridadeB ||
       (a.nomeUrna || a.nome || "").localeCompare(
         b.nomeUrna || b.nome || "",
-        "pt-BR",
+        "pt-BR"
       )
     );
   });
 
-  paginaAtual = 1;
+  paginaAtual =
+    Number.isSafeInteger(paginaDesejada) && paginaDesejada > 0
+      ? paginaDesejada
+      : 1;
+
   renderizarPagina();
 }
 
@@ -218,6 +269,9 @@ function renderizarPagina() {
   const total = candidaturasFiltradas.length;
 
   if (total === 0) {
+    paginaAtual = 1;
+    atualizarUrlConsulta();
+
     elementos.lista.replaceChildren();
     elementos.resumo.textContent =
       `Nenhuma candidatura encontrada entre ${candidaturas.length} registros.`;
@@ -229,7 +283,7 @@ function renderizarPagina() {
 
     mostrarEstado(
       "Nenhuma candidatura encontrada",
-      "Altere os filtros ou use “Limpar filtros” para refazer a consulta.",
+      "Altere os filtros ou use “Limpar filtros” para refazer a consulta."
     );
     return;
   }
@@ -237,9 +291,10 @@ function renderizarPagina() {
   const totalPaginas = Math.ceil(total / ITENS_POR_PAGINA);
   paginaAtual = Math.max(1, Math.min(paginaAtual, totalPaginas));
 
+  atualizarUrlConsulta();
+
   const inicio = (paginaAtual - 1) * ITENS_POR_PAGINA;
   const fim = Math.min(inicio + ITENS_POR_PAGINA, total);
-
   const fragmento = document.createDocumentFragment();
 
   for (const candidatura of candidaturasFiltradas.slice(inicio, fim)) {
@@ -263,8 +318,9 @@ function renderizarPagina() {
 
 function mudarPagina(deslocamento) {
   const totalPaginas = Math.ceil(
-    candidaturasFiltradas.length / ITENS_POR_PAGINA,
+    candidaturasFiltradas.length / ITENS_POR_PAGINA
   );
+
   const destino = paginaAtual + deslocamento;
 
   if (destino < 1 || destino > totalPaginas) {
@@ -293,27 +349,31 @@ function configurarPaginacao() {
 }
 
 function configurarFiltros() {
-  elementos.nome.addEventListener("input", aplicarFiltros);
-  elementos.partido.addEventListener("change", aplicarFiltros);
-  elementos.resultado.addEventListener("change", aplicarFiltros);
+  elementos.nome.addEventListener("input", () => {
+    aplicarFiltros();
+  });
 
-  const botaoLimpar = elementos.filtros.querySelector(
-    'button[type="reset"]',
-  );
+  elementos.partido.addEventListener("change", () => {
+    aplicarFiltros();
+  });
 
-  if (botaoLimpar) {
-    botaoLimpar.addEventListener("click", (evento) => {
-      evento.preventDefault();
-      elementos.nome.value = "";
-      elementos.partido.value = "";
-      elementos.resultado.value = "eleitos";
-      aplicarFiltros();
-    });
-  }
+  elementos.resultado.addEventListener("change", () => {
+    aplicarFiltros();
+  });
 
   const formulario = elementos.nome.closest("form");
 
   if (formulario) {
+    formulario.addEventListener("reset", (evento) => {
+      evento.preventDefault();
+
+      elementos.nome.value = "";
+      elementos.partido.value = "";
+      elementos.resultado.value = "eleitos";
+
+      aplicarFiltros();
+    });
+
     formulario.addEventListener("submit", (evento) => {
       evento.preventDefault();
       aplicarFiltros();
@@ -322,12 +382,11 @@ function configurarFiltros() {
 }
 
 async function iniciar() {
-  const parametro = new URLSearchParams(window.location.search).get("cargo");
-
   elementos.lista.replaceChildren();
+  paginacao.painel.hidden = true;
   habilitarFiltros(false);
 
-  if (!Object.prototype.hasOwnProperty.call(cargos, parametro)) {
+  if (!Object.prototype.hasOwnProperty.call(cargos, cargoSelecionado)) {
     elementos.filtros.hidden = true;
     elementos.titulo.textContent = "Candidaturas";
     elementos.descricao.textContent =
@@ -336,12 +395,12 @@ async function iniciar() {
 
     mostrarEstado(
       "Selecione um cargo",
-      "Volte à página inicial e escolha um dos quatro grupos.",
+      "Volte à página inicial e escolha um dos quatro grupos."
     );
     return;
   }
 
-  const cargo = cargos[parametro];
+  const cargo = cargos[cargoSelecionado];
 
   document.title = `${cargo.titulo} — Representa Minas`;
   elementos.titulo.textContent = cargo.titulo;
@@ -355,7 +414,7 @@ async function iniciar() {
 
     mostrarEstado(
       "Dados ainda não disponíveis",
-      "A base deste cargo ainda não foi adicionada ao site.",
+      "A base deste cargo ainda não foi adicionada ao site."
     );
     return;
   }
@@ -368,7 +427,9 @@ async function iniciar() {
     const resposta = await fetch(cargo.arquivo);
 
     if (!resposta.ok) {
-      throw new Error(`Falha ao carregar a base: HTTP ${resposta.status}`);
+      throw new Error(
+        `Falha ao carregar a base: HTTP ${resposta.status}`
+      );
     }
 
     const dados = await resposta.json();
@@ -376,7 +437,7 @@ async function iniciar() {
     if (
       dados.ano !== 2026 ||
       dados.uf !== "MG" ||
-      dados.cargo !== parametro ||
+      dados.cargo !== cargoSelecionado ||
       !Array.isArray(dados.candidaturas)
     ) {
       throw new Error("O arquivo não corresponde à base esperada.");
@@ -388,26 +449,26 @@ async function iniciar() {
     configurarFiltros();
     configurarPaginacao();
 
-    elementos.nome.value = "";
-    elementos.partido.value = "";
-    elementos.resultado.value = "eleitos";
-
     elementos.avisoFiltros.textContent =
       "Combine os filtros. Registros sem resultado informado aparecem " +
       "em “Outras situações” ou “Todos”.";
 
     habilitarFiltros(true);
-    aplicarFiltros();
+    restaurarConsulta();
   } catch (erro) {
     console.error(erro);
+
     habilitarFiltros(false);
+    elementos.lista.replaceChildren();
+    paginacao.painel.hidden = true;
+
     elementos.avisoFiltros.textContent = "Filtros indisponíveis.";
     elementos.resumo.textContent = "Não foi possível carregar a base.";
 
     mostrarEstado(
       "Não foi possível carregar os dados",
       "Abra o site pelo servidor local e confira se o arquivo " +
-      "dados/senado-2026.json existe. Depois, atualize a página.",
+      `${cargo.arquivo} existe. Depois, atualize a página.`
     );
   }
 }
