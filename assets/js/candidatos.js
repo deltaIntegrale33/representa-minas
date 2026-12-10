@@ -132,6 +132,32 @@ function criarCartao(candidatura) {
       cartao.prepend(descricaoCargo);
     }
   }
+  const linkDetalhes = document.createElement("a");
+
+  const parametrosDetalhes = new URLSearchParams({
+    cargo: candidatura.cargo,
+    id: candidatura.id,
+  });
+
+  linkDetalhes.href =
+    `candidato.html?${parametrosDetalhes.toString()}`;
+
+  linkDetalhes.className = "botao botao-secundario";
+  linkDetalhes.textContent = "Ver detalhes";
+
+  linkDetalhes.setAttribute(
+    "aria-label",
+    `Ver detalhes de ${
+      candidatura.nomeUrna ||
+      candidatura.nome ||
+      "candidatura sem nome informado"
+    }`
+  );
+
+  const areaDetalhes = document.createElement("div");
+  areaDetalhes.append(linkDetalhes);
+  cartao.append(areaDetalhes);
+  
   return cartao;
 }
 

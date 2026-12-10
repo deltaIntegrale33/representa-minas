@@ -582,7 +582,39 @@ input:focus-visible,
   color: var(--texto-secundario);
   font-size: 0.9rem;
 }
-S
+
+
+/* Dados da candidatura */
+
+.dados-candidatura {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 24px 0 0;
+}
+
+.dados-candidatura > div {
+  min-width: 0;
+}
+
+.dados-candidatura dt {
+  margin-bottom: 8px;
+  color: var(--texto-secundario);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.dados-candidatura dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .dados-candidatura {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Rodapé */
 .rodape {
   padding-block: 30px;
