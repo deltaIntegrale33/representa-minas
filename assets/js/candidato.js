@@ -56,8 +56,27 @@ function mostrarMensagem(titulo, mensagem) {
   elementosDetalhes.painel.hidden = true;
   elementosDetalhes.titulo.textContent = titulo;
   elementosDetalhes.descricao.textContent = mensagem;
-  elementosDetalhes.status.textContent = "";
+  elementosDetalhes.status.textContent = titulo;
+
   document.title = `${titulo} — Representa Minas`;
+}
+
+function configurarVolta(cargo, parametros) {
+  const parametrosVolta = new URLSearchParams({ cargo });
+
+  for (const campo of ["nome", "partido", "resultado", "pagina"]) {
+    const valor = parametros.get(campo);
+
+    if (valor !== null) {
+      parametrosVolta.set(campo, valor);
+    }
+  }
+
+  elementosDetalhes.voltar.href =
+    `candidatos.html?${parametrosVolta.toString()}`;
+
+  elementosDetalhes.voltar.textContent =
+    "← Voltar às candidaturas";
 }
 
 function preencherDetalhes(candidatura, base) {
@@ -93,7 +112,7 @@ function preencherDetalhes(candidatura, base) {
 
   elementosDetalhes.resultado.textContent =
     candidatura.resultado === "ELEITO POR QP"
-      ? "ELEITO POR QUOCIENTE PARTIDÁRIO"
+      ? "Eleito por quociente partidário"
       : candidatura.resultado || "Sem resultado informado";
 
   elementosDetalhes.resultado.classList.toggle(
@@ -124,13 +143,7 @@ async function iniciarDetalhes() {
     return;
   }
 
-  const parametrosVolta = new URLSearchParams({ cargo });
-
-  elementosDetalhes.voltar.href =
-    `candidatos.html?${parametrosVolta.toString()}`;
-
-  elementosDetalhes.voltar.textContent =
-    "← Voltar às candidaturas";
+  configurarVolta(cargo, parametros);
 
   if (!identificador || !identificador.trim()) {
     mostrarMensagem(
@@ -159,7 +172,9 @@ async function iniciarDetalhes() {
       dados.cargo !== cargo ||
       !Array.isArray(dados.candidaturas)
     ) {
-      throw new Error("A base de candidaturas tem formato inesperado.");
+      throw new Error(
+        "A base de candidaturas tem formato inesperado."
+      );
     }
 
     const candidatura = dados.candidaturas.find(
@@ -169,7 +184,8 @@ async function iniciarDetalhes() {
     if (!candidatura) {
       mostrarMensagem(
         "Candidatura não encontrada",
-        "O identificador informado não consta nesta base. Volte à listagem e escolha uma candidatura."
+        "O identificador informado não consta nesta base. " +
+        "Volte à listagem e escolha uma candidatura."
       );
       return;
     }
@@ -180,7 +196,8 @@ async function iniciarDetalhes() {
 
     mostrarMensagem(
       "Não foi possível carregar os dados",
-      "Confira se o servidor local está funcionando e se o arquivo de dados está disponível. Depois, recarregue a página."
+      "Confira se o servidor local está funcionando e se o arquivo " +
+      "de dados está disponível. Depois, recarregue a página."
     );
   }
 }
