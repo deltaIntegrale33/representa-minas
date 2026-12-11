@@ -13,6 +13,7 @@
 
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/candidato.js" defer></script>
+  <script src="assets/js/votacao.js" defer></script>
 </head>
 
 <body>
@@ -115,6 +116,19 @@
             <dd id="dado-estado"></dd>
           </div>
         </dl>
+      </section>
+      
+      <section
+        id="secao-votacao"
+        class="secao-resultados"
+        aria-labelledby="titulo-votacao"
+        hidden
+      >
+        <h2 id="titulo-votacao">Votação por município</h2>
+
+        <p id="status-votacao" class="texto-auxiliar" role="status"></p>
+
+        <div id="conteudo-votacao"></div>
       </section>
 
       <noscript>

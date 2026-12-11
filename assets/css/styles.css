@@ -615,6 +615,66 @@ input:focus-visible,
   }
 }
 
+/* Votação por município */
+
+.painel-votacao {
+  margin-top: 24px;
+}
+
+.painel-votacao h4 {
+  margin-top: 24px;
+}
+
+.painel-votacao details {
+  margin-top: 24px;
+}
+
+.painel-votacao summary {
+  padding: 12px 0;
+  color: var(--vermelho);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabela-votacao-container {
+  max-width: 100%;
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.tabela-votacao {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabela-votacao caption {
+  padding: 0 0 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.tabela-votacao th,
+.tabela-votacao td {
+  padding: 12px;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela-votacao thead th {
+  background: var(--fundo);
+}
+
+.tabela-votacao tbody th {
+  font-weight: 400;
+}
+
+.tabela-votacao td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Rodapé */
 .rodape {
   padding-block: 30px;
