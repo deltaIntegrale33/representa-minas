@@ -11,10 +11,27 @@
 
   <title>Detalhes da candidatura — Representa Minas</title>
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261211-fotos2">
-  <script src="assets/js/fotos.js?v=20261211-fotos2" defer></script>
-  <script src="assets/js/candidato.js?v=20261211-fotos2" defer></script>
+  <link
+    rel="stylesheet"
+    href="assets/css/styles.css?v=20261211-redes1"
+  >
+  <script
+    src="assets/js/fotos.js?v=20261211-fotos2"
+    defer
+  ></script>
+
+  <script
+    src="assets/js/redes-sociais.js?v=20261211-redes1"
+    defer
+  ></script>
+
+  <script
+    src="assets/js/candidato.js?v=20261211-redes1"
+    defer
+  ></script>
+
   <script src="assets/js/votacao.js" defer></script>
+
 </head>
 
 <body>
@@ -117,6 +134,34 @@
             <dd id="dado-estado"></dd>
           </div>
         </dl>
+      </section>
+      
+      <section
+        id="secao-redes-sociais"
+        class="secao-resultados cartao-candidatura"
+        aria-labelledby="titulo-redes-sociais"
+        hidden
+      >
+        <h2 id="titulo-redes-sociais">Redes sociais e sites</h2>
+
+        <p class="texto-auxiliar">
+          Endereços declarados à Justiça Eleitoral na eleição de 2026.
+          Os links abrem em nova aba.
+        </p>
+
+        <p
+          id="aviso-redes-sociais"
+          class="texto-auxiliar"
+          role="status"
+          hidden
+        ></p>
+
+        <ul
+          id="lista-redes-sociais"
+          class="lista-redes-sociais"
+          role="list"
+          hidden
+        ></ul>
       </section>
       
       <section

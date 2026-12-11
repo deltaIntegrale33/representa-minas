@@ -62,6 +62,36 @@ function mostrarMensagem(titulo, mensagem) {
 }
 
 function configurarVolta(cargo, parametros) {
+  const busca = parametros.get("busca");
+
+  if (
+    parametros.get("origem") === "busca" &&
+    busca &&
+    busca.trim()
+  ) {
+    const paginaInformada = Number(
+      parametros.get("paginaBusca")
+    );
+
+    const pagina =
+      Number.isSafeInteger(paginaInformada) && paginaInformada > 0
+        ? paginaInformada
+        : 1;
+
+    const parametrosBusca = new URLSearchParams({
+      busca,
+      paginaBusca: String(pagina),
+    });
+
+    elementosDetalhes.voltar.href =
+      `index.html?${parametrosBusca.toString()}#resultados-busca`;
+
+    elementosDetalhes.voltar.textContent =
+      "← Voltar aos resultados da busca";
+
+    return;
+  }
+
   const parametrosVolta = new URLSearchParams({ cargo });
 
   for (const campo of ["nome", "partido", "resultado", "pagina"]) {
@@ -91,6 +121,7 @@ function preencherDetalhes(candidatura, base) {
     base.descricao;
 
   elementosDetalhes.titulo.textContent = nome;
+
   elementosDetalhes.descricao.textContent =
     `${cargo} · Minas Gerais · Eleições ${candidatura.ano}`;
 
@@ -112,7 +143,7 @@ function preencherDetalhes(candidatura, base) {
 
   elementosDetalhes.resultado.textContent =
     candidatura.resultado === "ELEITO POR QP"
-      ? "Eleito por quociente partidário"
+      ? "ELEITO POR QUOCIENTE PARTIDÁRIO"
       : candidatura.resultado || "Sem resultado informado";
 
   elementosDetalhes.resultado.classList.toggle(
@@ -124,8 +155,17 @@ function preencherDetalhes(candidatura, base) {
     textoOuAusente(candidatura.ano);
 
   elementosDetalhes.estado.textContent = "Minas Gerais (MG)";
+
+  FotosCandidaturas.adicionarAosDetalhes(
+    elementosDetalhes.titulo,
+    elementosDetalhes.descricao,
+    candidatura
+  );
+
   elementosDetalhes.painel.hidden = false;
-  elementosDetalhes.status.textContent = "Dados carregados.";
+  elementosDetalhes.status.textContent = "";
+
+  RedesSociaisCandidaturas.exibir(candidatura);
 }
 
 async function iniciarDetalhes() {

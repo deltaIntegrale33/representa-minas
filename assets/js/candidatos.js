@@ -175,7 +175,7 @@ function criarCartao(candidatura) {
 
   resultado.textContent =
     candidatura.resultado === "ELEITO POR QP"
-      ? "Eleito por quociente partidário"
+      ? "ELEITO POR QUOCIENTE PARTIDÁRIO"
       : candidatura.resultado || "Sem resultado informado";
 
   if (candidatura.grupoResultado === "eleitos") {
@@ -202,6 +202,8 @@ function criarCartao(candidatura) {
   const areaDetalhes = document.createElement("div");
   areaDetalhes.append(linkDetalhes);
   cartao.append(areaDetalhes);
+
+  FotosCandidaturas.adicionarAoCartao(cartao, candidatura);
 
   return cartao;
 }

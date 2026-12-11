@@ -925,3 +925,48 @@ input:focus-visible,
     transition: none;
   }
 }
+
+/* Redes sociais e sites */
+
+.lista-redes-sociais {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-redes-sociais li {
+  min-width: 0;
+}
+
+.lista-redes-sociais .link-rede-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.nome-rede-social {
+  font-weight: 700;
+}
+
+.destino-rede-social {
+  color: var(--texto-secundario);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+@media (min-width: 700px) {
+  .lista-redes-sociais {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
