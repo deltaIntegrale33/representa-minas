@@ -631,7 +631,7 @@
 
 
 /*
-   Acessibilidade
+  Acessibilidade
 */
 
 @media (prefers-reduced-motion: reduce) {
@@ -646,4 +646,16 @@
     transform: none;
   }
 
+}
+
+/* Texto em filtros estreitos */
+
+.pagina-listagem .campo-filtro {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.pagina-listagem .campo-filtro select {
+  padding-inline: 8px;
+  font-size: min(1rem, max(16px, 12cqi - 5px));
 }

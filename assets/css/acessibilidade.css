@@ -113,3 +113,23 @@ html.alto-contraste {
 }
 .alto-contraste a:not(.botao) { text-decoration: underline; }
 .alto-contraste :focus-visible { outline-color: #00ffff !important; }
+
+/* Campos e controles no tema claro */
+html:not(.alto-contraste) :is(.campo-busca input, .campo-filtro input,
+  .campo-filtro select, .botao-secundario):not(:disabled):not(:focus):not(.botao-secundario:hover) {
+  border-color: #747e8b;
+}
+
+html:not(.alto-contraste) .campo-filtro input::placeholder {
+  color: var(--texto-secundario);
+  opacity: 1;
+}
+
+:is(.tabela-votacao-container, .secao-resultados [role="status"]):focus {
+  outline: 3px solid #175fc2;
+  outline-offset: 3px;
+}
+
+.alto-contraste :is(.tabela-votacao-container, .secao-resultados [role="status"]):focus {
+  outline-color: #00ffff;
+}

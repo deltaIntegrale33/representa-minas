@@ -53,17 +53,20 @@ const FotosCandidaturas = (() => {
 
     const substituto = document.createElement("span");
     substituto.className = "foto-candidatura-substituto";
-    substituto.setAttribute("role", "img");
-    substituto.setAttribute(
-      "aria-label",
-      `Foto não disponível para ${nome}`
-    );
+    substituto.setAttribute("aria-hidden", "true");
+
+    function informarAusencia() {
+      substituto.removeAttribute("aria-hidden");
+      substituto.setAttribute("role", "img");
+      substituto.setAttribute("aria-label", `Foto não disponível para ${nome}`);
+    }
 
     moldura.append(substituto);
 
     const identificador = String(candidatura.id ?? "").trim();
 
     if (!/^[0-9]+$/.test(identificador)) {
+      informarAusencia();
       return moldura;
     }
 
@@ -74,6 +77,7 @@ const FotosCandidaturas = (() => {
       // Se o índice estiver indisponível, tente o caminho determinístico.
       // Uma entrada explicitamente nula representa ausência de foto.
       if (fotos !== null && fotos[identificador] !== caminhoEsperado) {
+        informarAusencia();
         return;
       }
 
@@ -98,6 +102,7 @@ const FotosCandidaturas = (() => {
         "error",
         () => {
           imagem.remove();
+          informarAusencia();
         },
         { once: true }
       );
