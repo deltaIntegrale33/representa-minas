@@ -1,27 +1,35 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
   <meta
     name="description"
-    content="Conheça as candidaturas de Minas Gerais nas eleições de 2026, seus resultados, histórico eleitoral e canais públicos de contato."
+    content="Consulte as candidaturas de Minas Gerais nas eleições de 2026, resultados eleitorais, votação por município e redes sociais."
   >
 
   <title>Representa Minas — Eleições 2026</title>
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261211-fotos2">
-  <script src="assets/js/fotos.js?v=20261211-fotos2" defer></script>
-  <script src="assets/js/main.js?v=20261211-fotos2" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/inicio.css">
 
+  <script src="assets/js/fotos.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </head>
 
 <body>
+
   <a class="pular-conteudo" href="#conteudo">
     Pular para o conteúdo principal
   </a>
+
+  <!-- Aviso institucional -->
 
   <div class="aviso-institucional">
     <div class="container">
@@ -29,99 +37,197 @@
     </div>
   </div>
 
+  <!-- Cabeçalho -->
+
   <header class="cabecalho">
     <div class="container cabecalho-conteudo">
-      <a class="marca" href="index.html" aria-label="Representa Minas — início">
-        <span class="marca-simbolo" aria-hidden="true">△temp</span>
+
+      <a
+        class="marca"
+        href="index.html"
+        aria-label="Representa Minas — início"
+      >
+        <span class="marca-simbolo" aria-hidden="true">
+          △
+        </span>
+
         <span>Representa <strong>Minas</strong></span>
       </a>
 
-      <nav class="navegacao" aria-label="Navegação principal">
+      <nav
+        class="navegacao"
+        aria-label="Navegação principal"
+      >
         <a href="#cargos">Explorar candidaturas</a>
         <a href="#entenda">Entenda os cargos</a>
         <a href="#sobre">Sobre o projeto</a>
       </nav>
+
     </div>
   </header>
 
   <main id="conteudo">
-    <!-- Apresentação do portal -->
-    <section class="apresentacao" aria-labelledby="titulo-principal">
+
+    <!-- Apresentação -->
+
+    <section
+      class="apresentacao inicio-apresentacao"
+      aria-labelledby="titulo-principal"
+    >
       <div class="container">
-        <p class="etiqueta">MINAS GERAIS · ELEIÇÕES 2026</p>
+
+        <p class="etiqueta">
+          MINAS GERAIS · ELEIÇÕES 2026
+        </p>
 
         <h1 id="titulo-principal">
-          Conheça os candidatos de Minas.
-          Entenda sua representação.
+          Conheça quem representa
+          <span>Minas Gerais.</span>
         </h1>
 
         <p class="apresentacao-texto">
-          Consulte eleitos e não eleitos, conheça seu histórico eleitoral
-          e descubra de onde vieram seus votos.
+          Consulte candidaturas, resultados eleitorais,
+          redes sociais e descubra de onde vieram os votos
+          de cada candidato.
         </p>
 
-        <a class="botao botao-primario" href="#cargos">
-          Explorar por cargo
-        </a>
       </div>
     </section>
 
-    <!-- Busca -->
-    <section class="secao-busca" aria-labelledby="titulo-busca">
-      <div class="container">
-        <h2 id="titulo-busca">Já sabe quem procura?</h2>
+    <!-- Pesquisa de candidaturas -->
 
-        <form class="formulario-busca" role="search">
-          <label for="busca-nome">Nome do candidato ou da candidata</label>
+    <section
+      id="busca"
+      class="secao-busca inicio-busca"
+      aria-labelledby="titulo-busca"
+    >
+      <div class="container">
+
+        <h2 id="titulo-busca">
+          Já sabe quem procura?
+        </h2>
+
+        <form
+          class="formulario-busca"
+          role="search"
+        >
+
+          <label for="busca-nome">
+            Nome do candidato ou da candidata
+          </label>
 
           <div class="campo-busca">
+
             <input
               type="search"
               id="busca-nome"
               name="nome"
-              placeholder="Digite um nome"
+              placeholder="Digite o nome do candidato"
               aria-describedby="aviso-busca"
+              autocomplete="off"
               disabled
             >
 
-            <button class="botao botao-primario" type="submit" disabled>
+            <button
+              class="botao botao-primario"
+              type="submit"
+              disabled
+            >
+              <svg
+                class="icone-busca"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-4-4"></path>
+              </svg>
+
               Buscar
             </button>
+
           </div>
 
           <p id="aviso-busca" class="texto-auxiliar">
-            Consultar eleitos,
-            não eleitos e suplentes de 2026.
+            Pesquise entre todas as candidaturas de 2026.
           </p>
+
         </form>
+
       </div>
     </section>
 
-    <!-- Entrada principal: quatro grupos de cargos -->
-    <section id="cargos" class="secao-cargos" aria-labelledby="titulo-cargos">
+    <!-- Cargos -->
+
+    <section
+      id="cargos"
+      class="secao-cargos inicio-cargos"
+      aria-labelledby="titulo-cargos"
+    >
       <div class="container">
-        <p class="etiqueta">COMECE SUA CONSULTA</p>
 
-        <h2 id="titulo-cargos">Qual cargo você quer conhecer?</h2>
-
-        <p class="descricao-secao">
-          Eleitos primeiro + filtros
-          para consultar os demais resultados.
+        <p class="etiqueta">
+          EXPLORE AS CANDIDATURAS
         </p>
 
-        <p id="aviso-listas" class="texto-auxiliar">
-          Listas de candidaturas.
+        <h2 id="titulo-cargos">
+          Qual cargo você quer conhecer?
+        </h2>
+
+        <p class="descricao-secao">
+          Escolha um cargo para consultar os eleitos
+          e utilizar os filtros para visualizar os demais
+          resultados.
         </p>
 
         <div class="grade-cargos">
+
+          <!-- Governo -->
+
           <article class="cartao-cargo">
-            <span class="categoria-cargo">EXECUTIVO ESTADUAL</span>
+
+            <div class="inicio-cabecalho-cargo">
+
+              <div class="inicio-icone-cargo">
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 21h18"></path>
+                  <path d="M5 21V9h14v12"></path>
+                  <path d="M3 9 12 3l9 6"></path>
+                  <path d="M9 13h1"></path>
+                  <path d="M14 13h1"></path>
+                  <path d="M10 21v-4h4v4"></path>
+                </svg>
+
+              </div>
+
+              <span class="categoria-cargo">
+                EXECUTIVO ESTADUAL
+              </span>
+
+            </div>
 
             <h3>Governo de Minas</h3>
 
             <p>
-              Conheça as candidaturas a governador e vice-governador
-              de Minas Gerais.
+              Conheça as candidaturas a governador
+              e vice-governador de Minas Gerais.
             </p>
 
             <a
@@ -129,17 +235,51 @@
               href="candidatos.html?cargo=governo"
             >
               Ver candidaturas ao governo
+              <span aria-hidden="true">→</span>
             </a>
+
           </article>
 
+          <!-- Senado -->
+
           <article class="cartao-cargo">
-            <span class="categoria-cargo">LEGISLATIVO FEDERAL</span>
+
+            <div class="inicio-cabecalho-cargo">
+
+              <div class="inicio-icone-cargo">
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 21h18"></path>
+                  <path d="M4 17h16"></path>
+                  <path d="M6 17V9"></path>
+                  <path d="M10 17V9"></path>
+                  <path d="M14 17V9"></path>
+                  <path d="M18 17V9"></path>
+                  <path d="M3 9h18L12 3 3 9Z"></path>
+                </svg>
+
+              </div>
+
+              <span class="categoria-cargo">
+                LEGISLATIVO FEDERAL
+              </span>
+
+            </div>
 
             <h3>Senado</h3>
 
             <p>
-              Consulte as candidaturas ao Senado por Minas Gerais
-              nas eleições de 2026.
+              Consulte as candidaturas ao Senado Federal
+              por Minas Gerais nas eleições de 2026.
             </p>
 
             <a
@@ -147,16 +287,54 @@
               href="candidatos.html?cargo=senado"
             >
               Ver candidaturas ao Senado
+              <span aria-hidden="true">→</span>
             </a>
+
           </article>
 
+          <!-- Câmara dos Deputados -->
+
           <article class="cartao-cargo">
-            <span class="categoria-cargo">LEGISLATIVO FEDERAL</span>
+
+            <div class="inicio-cabecalho-cargo">
+
+              <div class="inicio-icone-cargo">
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="9" cy="7" r="3"></circle>
+
+                  <path
+                    d="M3 20v-2a6 6 0 0 1 12 0v2"
+                  ></path>
+
+                  <path d="M16 4a3 3 0 0 1 0 6"></path>
+
+                  <path
+                    d="M18 13a5 5 0 0 1 3 5v2"
+                  ></path>
+                </svg>
+
+              </div>
+
+              <span class="categoria-cargo">
+                LEGISLATIVO FEDERAL
+              </span>
+
+            </div>
 
             <h3>Câmara dos Deputados</h3>
 
             <p>
-              Explore as candidaturas a deputado federal
+              Conheça as candidaturas a deputado federal
               por Minas Gerais.
             </p>
 
@@ -165,11 +343,47 @@
               href="candidatos.html?cargo=deputado-federal"
             >
               Ver candidaturas a deputado federal
+              <span aria-hidden="true">→</span>
             </a>
+
           </article>
 
+          <!-- Assembleia Legislativa -->
+
           <article class="cartao-cargo">
-            <span class="categoria-cargo">LEGISLATIVO ESTADUAL</span>
+
+            <div class="inicio-cabecalho-cargo">
+
+              <div class="inicio-icone-cargo">
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"
+                  ></path>
+
+                  <path d="M14 3v5h5"></path>
+
+                  <path d="M8 12h7"></path>
+
+                  <path d="M8 16h7"></path>
+                </svg>
+
+              </div>
+
+              <span class="categoria-cargo">
+                LEGISLATIVO ESTADUAL
+              </span>
+
+            </div>
 
             <h3>Assembleia de Minas</h3>
 
@@ -183,69 +397,264 @@
               href="candidatos.html?cargo=deputado-estadual"
             >
               Ver candidaturas a deputado estadual
+              <span aria-hidden="true">→</span>
             </a>
+
           </article>
+
         </div>
       </div>
     </section>
 
     <!-- Conteúdo educativo -->
-    <section id="entenda" class="secao-educativa" aria-labelledby="titulo-entenda">
+
+    <section
+      id="entenda"
+      class="secao-educativa inicio-educacao"
+      aria-labelledby="titulo-entenda"
+    >
       <div class="container">
-        <p class="etiqueta">INFORMAÇÃO PARA PARTICIPAR</p>
 
-        <h2 id="titulo-entenda">Entenda os cargos</h2>
-
-        <p>
-          Governador, senador, deputado federal e deputado estadual
-          têm responsabilidades diferentes.
+        <p class="etiqueta">
+          INFORMAÇÃO PARA PARTICIPAR
         </p>
 
-        <p class="texto-auxiliar">
-            Explicações e exemplos
-          de atuação, revisados com base em fontes oficiais.
+        <h2 id="titulo-entenda">
+          Entenda os cargos
+        </h2>
+
+        <p class="descricao-secao">
+          Conheça as principais responsabilidades
+          de cada representante e saiba como suas
+          decisões influenciam o dia a dia.
         </p>
+
+        <div class="inicio-lista-explicacoes">
+
+          <details class="inicio-explicacao">
+
+            <summary>
+              Governador e vice-governador
+            </summary>
+
+            <div class="inicio-explicacao-conteudo">
+
+              <p>
+                O governador administra o estado e
+                coordena a execução de políticas públicas
+                estaduais.
+              </p>
+
+              <p>
+                O vice-governador auxilia o governador,
+                substitui-o em seus impedimentos e assume
+                o cargo em caso de vacância.
+              </p>
+
+              <ul>
+                <li>Administrar os recursos estaduais.</li>
+                <li>Executar políticas de saúde e educação.</li>
+                <li>Coordenar ações de segurança pública.</li>
+                <li>Sancionar ou vetar projetos de lei estaduais.</li>
+              </ul>
+
+              <p>
+                <strong>Exemplo de atuação</strong>
+              </p>
+
+              <p>
+                Planejar a ampliação de hospitais estaduais
+                ou a recuperação de rodovias estaduais.
+              </p>
+
+            </div>
+
+          </details>
+
+          <details class="inicio-explicacao">
+
+            <summary>Senador</summary>
+
+            <div class="inicio-explicacao-conteudo">
+
+              <p>
+                O senador representa seu estado no Senado
+                Federal e participa das decisões nacionais.
+              </p>
+
+              <ul>
+                <li>Propor e votar leis federais.</li>
+                <li>Fiscalizar o governo federal.</li>
+                <li>Participar da análise do orçamento da União.</li>
+                <li>
+                  Analisar indicações para determinados
+                  cargos públicos.
+                </li>
+              </ul>
+
+              <p>
+                <strong>Exemplo de atuação</strong>
+              </p>
+
+              <p>
+                Analisar uma proposta de alteração da
+                Constituição Federal ou votar uma lei que
+                afete todos os estados.
+              </p>
+
+            </div>
+
+          </details>
+
+          <details class="inicio-explicacao">
+
+            <summary>Deputado federal</summary>
+
+            <div class="inicio-explicacao-conteudo">
+
+              <p>
+                O deputado federal representa a população
+                na Câmara dos Deputados e participa da
+                elaboração de leis nacionais.
+              </p>
+
+              <ul>
+                <li>Propor e votar leis federais.</li>
+                <li>Fiscalizar o Poder Executivo federal.</li>
+                <li>Participar da elaboração do orçamento federal.</li>
+                <li>Atuar em comissões parlamentares.</li>
+              </ul>
+
+              <p>
+                <strong>Exemplo de atuação</strong>
+              </p>
+
+              <p>
+                Propor mudanças na legislação trabalhista
+                ou fiscalizar a aplicação de recursos federais.
+              </p>
+
+            </div>
+
+          </details>
+
+          <details class="inicio-explicacao">
+
+            <summary>Deputado estadual</summary>
+
+            <div class="inicio-explicacao-conteudo">
+
+              <p>
+                O deputado estadual representa a população
+                mineira na Assembleia Legislativa de Minas Gerais.
+              </p>
+
+              <ul>
+                <li>Propor e votar leis estaduais.</li>
+                <li>Fiscalizar o governo estadual.</li>
+                <li>Analisar e votar o orçamento estadual.</li>
+                <li>Participar de audiências públicas.</li>
+              </ul>
+
+              <p>
+                <strong>Exemplo de atuação</strong>
+              </p>
+
+              <p>
+                Fiscalizar gastos do governo de Minas Gerais
+                ou propor leis relacionadas aos serviços
+                públicos estaduais.
+              </p>
+
+            </div>
+
+          </details>
+
+        </div>
       </div>
     </section>
 
-    <!-- Apresentação do projeto -->
-    <section id="sobre" class="secao-sobre" aria-labelledby="titulo-sobre">
+    <!-- Sobre -->
+
+    <section
+      id="sobre"
+      class="secao-sobre inicio-sobre"
+      aria-labelledby="titulo-sobre"
+    >
       <div class="container">
-        <h2 id="titulo-sobre">Sobre o Representa Minas</h2>
+
+        <p class="etiqueta">
+          SOBRE O PROJETO
+        </p>
+
+        <h2 id="titulo-sobre">
+          Sobre o Representa Minas
+        </h2>
 
         <p>
-          O Representa Minas é um projeto
-          que busca facilitar o acesso à informação eleitoral
-          por moradores de Belo Horizonte e de Minas Gerais.
+          O Representa Minas é um projeto, desenvolvido para
+          facilitar o acesso da população mineira às
+          informações eleitorais.
         </p>
 
         <p>
-          O portal para reuni resultados
-          de 2026, histórico de eleições vencidas desde 2000,
-          distribuição de votos por município e canais públicos
-          de contato.
+          O portal reúne informações sobre as candidaturas
+          das eleições de 2026 em Minas Gerais, incluindo
+          resultados eleitorais, distribuição de votos por
+          município e redes sociais declaradas pelos candidatos.
         </p>
 
         <p>
-          versão inicial da estrutura.
+          As informações eleitorais são provenientes dos
+          dados abertos do Tribunal Superior Eleitoral (TSE).
         </p>
+
+        <a
+          class="botao botao-secundario"
+          href="https://dadosabertos.tse.jus.br/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Consultar dados abertos do TSE
+          <span aria-hidden="true">↗</span>
+          <span class="somente-leitor">
+            (abre em nova aba)
+          </span>
+        </a>
+
       </div>
     </section>
+
+    <noscript>
+      <div class="container">
+        <p>
+          Ative o JavaScript para utilizar a busca
+          e consultar as candidaturas.
+        </p>
+      </div>
+    </noscript>
+
   </main>
+
+  <!-- Rodapé -->
 
   <footer class="rodape">
     <div class="container rodape-conteudo">
-      <p><strong>Representa Minas</strong></p>
-
-      <p>Projeto independente e apartidário.</p>
 
       <p>
-        teste fonte:
-        <a href="https://dadosabertos.tse.jus.br/">
-          Portal do TSE
-        </a>.
+        <strong>Representa Minas</strong>
       </p>
+
+      <p>
+        Projeto independente.
+      </p>
+
+      <p>
+        <a href="#sobre">Sobre o projeto</a>
+      </p>
+
     </div>
   </footer>
+
 </body>
 </html>

@@ -1,25 +1,37 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
   <meta
     name="description"
-    content="Consulte as candidaturas de Minas Gerais nas eleições de 2026 por cargo e resultado eleitoral."
+    content="Consulte as candidaturas de Minas Gerais nas eleições de 2026 por nome, partido, cargo e resultado eleitoral."
   >
 
   <title>Candidaturas — Representa Minas</title>
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261211-fotos2">
-  <script src="assets/js/fotos.js?v=20261211-fotos2" defer></script>
-  <script src="assets/js/candidatos.js?v=20261211-fotos2" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/candidatos.css">
+
+  <script src="assets/js/fotos.js" defer></script>
+  <script src="assets/js/candidatos.js" defer></script>
+
 </head>
 
 <body>
+
   <a class="pular-conteudo" href="#conteudo">
     Pular para o conteúdo principal
   </a>
+
+  <!-- Aviso institucional -->
 
   <div class="aviso-institucional">
     <div class="container">
@@ -27,36 +39,80 @@
     </div>
   </div>
 
+  <!-- Cabeçalho -->
+
   <header class="cabecalho">
+
     <div class="container cabecalho-conteudo">
-      <a class="marca" href="index.html" aria-label="Representa Minas — início">
-        <span class="marca-simbolo" aria-hidden="true">△</span>
+
+      <a
+        class="marca"
+        href="index.html"
+        aria-label="Representa Minas — início"
+      >
+        <span class="marca-simbolo" aria-hidden="true">
+          △
+        </span>
+
         <span>Representa <strong>Minas</strong></span>
       </a>
 
-      <nav class="navegacao" aria-label="Navegação principal">
-        <a href="index.html#cargos">Explorar candidaturas</a>
-        <a href="index.html#entenda">Entenda os cargos</a>
-        <a href="index.html#sobre">Sobre o projeto</a>
+      <nav
+        class="navegacao"
+        aria-label="Navegação principal"
+      >
+        <a href="index.html#cargos">
+          Explorar candidaturas
+        </a>
+
+        <a href="index.html#entenda">
+          Entenda os cargos
+        </a>
+
+        <a href="index.html#sobre">
+          Sobre o projeto
+        </a>
       </nav>
+
     </div>
+
   </header>
 
-  <main id="conteudo" class="pagina-candidatos">
+  <main
+    id="conteudo"
+    class="pagina-candidatos pagina-listagem"
+  >
+
     <div class="container">
+
+      <!-- Retorno -->
+
       <a class="link-voltar" href="index.html#cargos">
         ← Voltar aos cargos
       </a>
 
-      <section class="titulo-listagem" aria-labelledby="titulo-cargo">
-        <p class="etiqueta">MINAS GERAIS · ELEIÇÕES 2026</p>
+      <!-- Apresentação do cargo -->
 
-        <h1 id="titulo-cargo">Candidaturas</h1>
+      <section
+        class="titulo-listagem"
+        aria-labelledby="titulo-cargo"
+      >
+
+        <p class="etiqueta">
+          MINAS GERAIS · ELEIÇÕES 2026
+        </p>
+
+        <h1 id="titulo-cargo">
+          Candidaturas
+        </h1>
 
         <p id="descricao-cargo">
-          Escolha um cargo na página inicial para consultar as candidaturas.
+          Escolha um cargo para consultar as candidaturas.
         </p>
+
       </section>
+
+      <!-- Filtros -->
 
       <section
         id="secao-filtros"
@@ -64,122 +120,344 @@
         aria-labelledby="titulo-filtros"
         hidden
       >
-        <h2 id="titulo-filtros">Filtrar candidaturas</h2>
 
-        <p id="aviso-filtros" class="texto-auxiliar">
-          Ativar Depois
-        </p>
+        <details id="painel-filtros-expansivel" open>
 
-        <form>
-          <fieldset
-            class="campos-filtros"
-            aria-describedby="aviso-filtros"
-            disabled
-          >
-            <legend class="somente-leitor">
-              Critérios de pesquisa
-            </legend>
+          <summary class="cabecalho-filtros">
 
-            <div class="campo-filtro">
-              <label for="filtro-nome">Nome</label>
-              <input
-                id="filtro-nome"
-                name="nome"
-                type="search"
-                placeholder="Digite um nome"
+            <span class="identificacao-filtros">
+
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
               >
-            </div>
+                <path d="M4 6h16"></path>
+                <path d="M4 12h16"></path>
+                <path d="M4 18h16"></path>
 
-            <div class="campo-filtro">
-              <label for="filtro-partido">Partido na eleição</label>
-              <select id="filtro-partido" name="partido">
-                <option value="">Todos os partidos</option>
-              </select>
-            </div>
+                <circle
+                  cx="8"
+                  cy="6"
+                  r="2"
+                  fill="white"
+                ></circle>
 
-            <div class="campo-filtro">
-              <label for="filtro-resultado">Resultado eleitoral</label>
-              <select id="filtro-resultado" name="resultado">
-                <option value="eleitos" selected>Eleitos</option>
-                <option value="nao-eleitos">Não eleitos</option>
-                <option value="suplentes">Suplentes</option>
-                <option value="outras-situacoes">Outras situações</option>
-                <option value="todos">Todos</option>
-              </select>
-            </div>
+                <circle
+                  cx="16"
+                  cy="12"
+                  r="2"
+                  fill="white"
+                ></circle>
 
-            <button class="botao botao-secundario" type="reset">
-              Limpar filtros
-            </button>
-          </fieldset>
-        </form>
+                <circle
+                  cx="10"
+                  cy="18"
+                  r="2"
+                  fill="white"
+                ></circle>
+              </svg>
+
+              <span id="titulo-filtros">
+                Filtrar candidaturas
+              </span>
+
+            </span>
+
+            <svg
+              class="seta-filtros"
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+
+          </summary>
+
+          <div class="conteudo-filtros">
+
+            <p
+              id="aviso-filtros"
+              class="texto-auxiliar"
+            >
+              Combine os filtros para refinar sua pesquisa.
+            </p>
+
+            <form role="search">
+
+              <fieldset
+                class="campos-filtros"
+                aria-describedby="aviso-filtros"
+                disabled
+              >
+
+                <legend class="somente-leitor">
+                  Critérios de pesquisa
+                </legend>
+
+                <!-- Nome -->
+
+                <div class="campo-filtro">
+
+                  <label for="filtro-nome">
+                    Nome
+                  </label>
+
+                  <input
+                    id="filtro-nome"
+                    name="nome"
+                    type="search"
+                    placeholder="Digite um nome"
+                    autocomplete="off"
+                  >
+
+                </div>
+
+                <!-- Partido -->
+
+                <div class="campo-filtro">
+
+                  <label for="filtro-partido">
+                    Partido na eleição
+                  </label>
+
+                  <select
+                    id="filtro-partido"
+                    name="partido"
+                  >
+
+                    <option value="">
+                      Todos os partidos
+                    </option>
+
+                  </select>
+
+                </div>
+
+                <!-- Resultado -->
+
+                <div class="campo-filtro">
+
+                  <label for="filtro-resultado">
+                    Resultado eleitoral
+                  </label>
+
+                  <select
+                    id="filtro-resultado"
+                    name="resultado"
+                  >
+
+                    <option value="eleitos" selected>
+                      Eleitos
+                    </option>
+
+                    <option value="nao-eleitos">
+                      Não eleitos
+                    </option>
+
+                    <option value="suplentes">
+                      Suplentes
+                    </option>
+
+                    <option value="outras-situacoes">
+                      Outras situações
+                    </option>
+
+                    <option value="todos">
+                      Todos
+                    </option>
+
+                  </select>
+
+                </div>
+
+                <!-- Limpar filtros -->
+
+                <button
+                  class="botao botao-secundario"
+                  type="reset"
+                >
+                  Limpar filtros
+                </button>
+
+              </fieldset>
+
+            </form>
+
+          </div>
+
+        </details>
+
       </section>
 
-      <section class="secao-resultados" aria-labelledby="titulo-resultados">
-        <h2 id="titulo-resultados">Consulta de candidaturas</h2>
+      <!-- Resultados -->
 
-        <p id="resumo-resultados" class="texto-auxiliar" role="status">
-          Nenhuma base carregada.
-        </p>
+      <section
+        class="secao-resultados"
+        aria-labelledby="titulo-resultados"
+      >
 
-        <div id="lista-candidatos" class="lista-candidatos"></div>
-          <nav
-            id="paginacao"
-            class="paginacao"
-            aria-label="Páginas de candidaturas"
-            hidden
-            >
-            <button
-              id="pagina-anterior"
-              class="botao botao-secundario"
-              type="button"
-              aria-controls="lista-candidatos"
-            >
-              Anterior
-            </button>
+        <div class="cabecalho-resultados">
 
-            <span id="indicador-pagina" aria-live="polite"></span>
+          <h2 id="titulo-resultados">
+            Candidaturas
+          </h2>
 
-            <button
-              id="pagina-proxima"
-              class="botao botao-secundario"
-              type="button"
-              aria-controls="lista-candidatos"
-            >
-              Próxima
-            </button>
-          </nav>
-        
+          <p
+            id="resumo-resultados"
+            class="texto-auxiliar"
+            role="status"
+          ></p>
 
-        <div id="estado-listagem" class="estado-listagem">
-          <h3 id="titulo-estado">Selecione um cargo</h3>
+        </div>
+
+        <!-- Cartões gerados pelo JavaScript -->
+
+        <div
+          id="lista-candidatos"
+          class="lista-candidatos"
+        ></div>
+
+        <!-- Paginação -->
+
+        <nav
+          id="paginacao"
+          class="paginacao"
+          aria-label="Páginas de candidaturas"
+          hidden
+        >
+
+          <button
+            id="pagina-anterior"
+            class="botao botao-secundario"
+            type="button"
+            aria-controls="lista-candidatos"
+          >
+            <span aria-hidden="true">←</span>
+            Anterior
+          </button>
+
+          <span
+            id="indicador-pagina"
+            aria-live="polite"
+          ></span>
+
+          <button
+            id="pagina-proxima"
+            class="botao botao-secundario"
+            type="button"
+            aria-controls="lista-candidatos"
+          >
+            Próxima
+            <span aria-hidden="true">→</span>
+          </button>
+
+        </nav>
+
+        <!-- Estado da listagem -->
+
+        <div
+          id="estado-listagem"
+          class="estado-listagem"
+        >
+
+          <h3 id="titulo-estado">
+            Selecione um cargo
+          </h3>
 
           <p id="descricao-estado">
-            Volte à página inicial e escolha um dos quatro grupos.
+            Volte à página inicial e escolha um dos
+            quatro grupos de cargos.
           </p>
 
-          <a class="botao botao-secundario" href="index.html#cargos">
+          <a
+            class="botao botao-secundario"
+            href="index.html#cargos"
+          >
             Escolher cargo
           </a>
+
         </div>
+
       </section>
 
       <noscript>
         <p>
-          Ativar js
+          Ative o JavaScript para consultar as candidaturas.
         </p>
       </noscript>
+
     </div>
+
   </main>
 
+  <!-- Rodapé -->
+
   <footer class="rodape">
+
     <div class="container rodape-conteudo">
-      <p><strong>Representa Minas</strong></p>
-      <p>Projeto independente e apartidário.</p>
+
       <p>
-        <a href="index.html#sobre">Sobre o projeto</a>
+        <strong>Representa Minas</strong>
       </p>
+
+      <p>
+        Projeto independente.
+      </p>
+
+      <p>
+        <a href="index.html#sobre">
+          Sobre o projeto
+        </a>
+      </p>
+
     </div>
+
   </footer>
+
+  <!-- Recolher filtros inicialmente em telas pequenas -->
+
+  <script>
+    {
+      const painelFiltros = document.getElementById(
+        "painel-filtros-expansivel"
+      );
+
+      const parametros = new URLSearchParams(
+        window.location.search
+      );
+
+      const possuiFiltros =
+        Boolean(parametros.get("nome")) ||
+        Boolean(parametros.get("partido")) ||
+        (
+          parametros.has("resultado") &&
+          parametros.get("resultado") !== "eleitos"
+        );
+
+      if (
+        window.matchMedia("(max-width: 700px)").matches &&
+        !possuiFiltros
+      ) {
+        painelFiltros.open = false;
+      }
+    }
+  </script>
+
 </body>
 </html>

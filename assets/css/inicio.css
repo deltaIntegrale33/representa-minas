@@ -1,0 +1,478 @@
+/*
+   REPRESENTA MINAS
+   Página inicial
+
+/* Apresentação */
+
+.inicio-apresentacao {
+  padding-block: 48px 36px;
+}
+
+.inicio-apresentacao h1 {
+  max-width: 760px;
+  margin-bottom: 16px;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1.18;
+  letter-spacing: -1.2px;
+}
+
+.inicio-apresentacao h1 span {
+  color: var(--vermelho);
+}
+
+.inicio-apresentacao .apresentacao-texto {
+  max-width: 680px;
+  margin-bottom: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.inicio-apresentacao .etiqueta {
+  margin-bottom: 14px;
+}
+
+
+/* Busca */
+
+.inicio-busca {
+  padding-block: 32px 40px;
+  background: var(--branco);
+}
+
+.inicio-busca h2 {
+  margin-bottom: 16px;
+  font-size: 1.35rem;
+}
+
+.inicio-busca .formulario-busca {
+  width: 100%;
+  max-width: 850px;
+}
+
+.inicio-busca .campo-busca {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.inicio-busca input {
+  min-width: 0;
+  min-height: 54px;
+  border-radius: 8px;
+  background: var(--branco);
+}
+
+.inicio-busca input:focus {
+  border-color: var(--vermelho);
+}
+
+.inicio-busca .botao {
+  min-width: 130px;
+  gap: 10px;
+}
+
+.icone-busca {
+  flex-shrink: 0;
+}
+
+
+/* Resultados da pesquisa */
+
+.inicio-busca .secao-resultados {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--borda);
+}
+
+.inicio-busca .grade-cargos {
+  margin-top: 20px;
+}
+
+.inicio-busca .cartao-candidatura {
+  padding: 20px;
+}
+
+.inicio-busca .cartao-candidatura > div:last-child {
+  margin-top: 16px;
+}
+
+
+/* Cargos */
+
+.inicio-cargos {
+  padding-block: 56px;
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+  background: var(--fundo-suave);
+}
+
+.inicio-cargos .etiqueta {
+  margin-bottom: 12px;
+}
+
+.inicio-cargos h2 {
+  margin-bottom: 12px;
+}
+
+.inicio-cargos .descricao-secao {
+  max-width: 720px;
+  margin-bottom: 0;
+}
+
+.inicio-cargos .grade-cargos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+
+/* Cartões dos cargos */
+
+.inicio-cargos .cartao-cargo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--vermelho);
+  border-radius: var(--raio);
+  background: var(--branco);
+
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.inicio-cargos .cartao-cargo:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 6px 18px rgba(37, 42, 52, 0.07);
+}
+
+.inicio-cargos .cartao-cargo:focus-within {
+  border-color: var(--vermelho);
+}
+
+.inicio-cabecalho-cargo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.inicio-icone-cargo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 10px;
+  background: var(--vermelho-claro);
+  color: var(--vermelho);
+}
+
+.inicio-icone-cargo svg {
+  width: 26px;
+  height: 26px;
+}
+
+.inicio-cargos .categoria-cargo {
+  margin: 0;
+  color: var(--vermelho);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.inicio-cargos .cartao-cargo h3 {
+  margin-bottom: 12px;
+  font-size: 1.35rem;
+}
+
+.inicio-cargos .cartao-cargo p {
+  flex: 1;
+  margin-bottom: 24px;
+  color: var(--texto-secundario);
+  line-height: 1.6;
+}
+
+.inicio-cargos .cartao-cargo .botao {
+  gap: 12px;
+  margin-top: auto;
+}
+
+.inicio-cargos .cartao-cargo .botao span {
+  font-size: 1.1rem;
+}
+
+
+/* Seção educativa */
+
+.inicio-educacao {
+  padding-block: 64px;
+  background: var(--branco);
+}
+
+.inicio-educacao .container {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.inicio-educacao .etiqueta {
+  margin-bottom: 12px;
+}
+
+.inicio-educacao .descricao-secao {
+  max-width: 720px;
+}
+
+.inicio-lista-explicacoes {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+
+/* Elementos expansíveis */
+
+.inicio-explicacao {
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--branco);
+}
+
+.inicio-explicacao summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 20px 24px;
+
+  color: var(--texto);
+  font-size: 1.05rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.inicio-explicacao summary::-webkit-details-marker {
+  display: none;
+}
+
+.inicio-explicacao summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--vermelho);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.inicio-explicacao[open] summary::after {
+  content: "−";
+}
+
+.inicio-explicacao summary:hover {
+  background: var(--fundo-suave);
+  color: var(--vermelho);
+}
+
+.inicio-explicacao summary:focus-visible {
+  outline: 3px solid #175fc2;
+  outline-offset: -4px;
+}
+
+.inicio-explicacao[open] {
+  border-color: #d8a9b1;
+}
+
+.inicio-explicacao[open] summary {
+  border-bottom: 1px solid var(--borda);
+  background: var(--vermelho-claro);
+  color: var(--vermelho-escuro);
+}
+
+.inicio-explicacao-conteudo {
+  max-width: 900px;
+  padding: 24px;
+}
+
+.inicio-explicacao-conteudo p {
+  margin-bottom: 16px;
+  color: var(--texto-secundario);
+}
+
+.inicio-explicacao-conteudo p:last-child {
+  margin-bottom: 0;
+}
+
+.inicio-explicacao-conteudo strong {
+  color: var(--texto);
+}
+
+.inicio-explicacao-conteudo ul {
+  margin: 0 0 22px;
+  padding-left: 22px;
+}
+
+.inicio-explicacao-conteudo li {
+  margin-bottom: 8px;
+  color: var(--texto-secundario);
+}
+
+.inicio-explicacao-conteudo li::marker {
+  color: var(--vermelho);
+}
+
+
+/* Sobre o projeto */
+
+.inicio-sobre {
+  padding-block: 56px;
+  border-top: 1px solid var(--borda);
+  background: var(--fundo-suave);
+}
+
+.inicio-sobre .etiqueta {
+  margin-bottom: 12px;
+}
+
+.inicio-sobre p:not(.etiqueta) {
+  max-width: 800px;
+  margin-bottom: 16px;
+  color: var(--texto-secundario);
+  line-height: 1.7;
+}
+
+.inicio-sobre .botao {
+  gap: 12px;
+  margin-top: 12px;
+}
+
+
+/* Tablets */
+
+@media (max-width: 850px) {
+
+  .inicio-apresentacao {
+    padding-block: 36px 30px;
+  }
+
+  .inicio-cargos .cartao-cargo {
+    padding: 22px;
+  }
+
+  .inicio-cargos .cartao-cargo .botao {
+    width: 100%;
+  }
+
+}
+
+
+/* Celulares */
+
+@media (max-width: 700px) {
+
+  .inicio-cargos .grade-cargos {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .inicio-busca .grade-cargos {
+    grid-template-columns: 1fr;
+  }
+
+  .inicio-apresentacao h1 {
+    font-size: 2rem;
+  }
+
+  .inicio-apresentacao .apresentacao-texto {
+    font-size: 1rem;
+  }
+
+  .inicio-educacao,
+  .inicio-cargos,
+  .inicio-sobre {
+    padding-block: 40px;
+  }
+
+  .inicio-explicacao summary {
+    padding: 18px;
+  }
+
+  .inicio-explicacao-conteudo {
+    padding: 18px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .inicio-busca {
+    padding-block: 26px 32px;
+  }
+
+  .inicio-busca .campo-busca {
+    flex-direction: column;
+  }
+
+  .inicio-busca .botao {
+    width: 100%;
+  }
+
+  .inicio-busca input {
+    width: 100%;
+  }
+
+  .inicio-cabecalho-cargo {
+    gap: 12px;
+  }
+
+  .inicio-icone-cargo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .inicio-icone-cargo svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .inicio-cargos .cartao-cargo h3 {
+    font-size: 1.25rem;
+  }
+
+  .inicio-sobre .botao {
+    width: 100%;
+  }
+
+}
+
+
+/* Preferências de acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .inicio-cargos .cartao-cargo,
+  .inicio-explicacao summary {
+    transition: none;
+  }
+
+  .inicio-cargos .cartao-cargo:hover {
+    transform: none;
+  }
+
+}
