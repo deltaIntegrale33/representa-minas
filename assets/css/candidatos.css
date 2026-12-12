@@ -1,3 +1,40 @@
+/* Estilos de base desta página */
+.titulo-listagem > p:last-child {
+  max-width: 760px;
+  color: var(--texto-secundario);
+}
+.campos-filtros {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.campos-filtros > *, .campo-filtro { min-width: 0; }
+.campo-filtro label { display: block; font-weight: 600; }
+.campo-filtro input, .campo-filtro select {
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--branco);
+  color: var(--texto);
+  font: inherit;
+}
+.campo-filtro select {
+  padding-right: 36px;
+}
+.campo-filtro input:disabled,
+.campo-filtro select:disabled {
+  background: var(--fundo-suave);
+  color: var(--texto-secundario);
+  opacity: 1;
+  cursor: not-allowed;
+}
+.estado-listagem { text-align: center; }
+.estado-listagem p {
+  max-width: 600px;
+  margin: 0 auto 24px;
+  color: var(--texto-secundario);
+}
+
 /*
    REPRESENTA MINAS
    Listagem de candidaturas
@@ -223,12 +260,8 @@
   align-content: start;
   align-items: center;
 
-  min-width: 0;
   padding: 22px;
 
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  background: var(--branco);
 
   transition:
     border-color 180ms ease,
@@ -328,12 +361,6 @@
   overflow-wrap: anywhere;
 }
 
-.pagina-listagem .resultado-eleito {
-  background: #e8f3ec;
-  color: #245c39;
-}
-
-
 /* Área do botão de detalhes */
 
 .pagina-listagem .cartao-candidatura > div:last-child {
@@ -353,22 +380,11 @@
   font-size: 0.875rem;
 }
 
-.pagina-listagem .cartao-candidatura .botao::after {
-  content: "→";
-  font-size: 1rem;
-  line-height: 1;
-}
-
-
 /*
    Paginação
 */
 
 .pagina-listagem .paginacao {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
 
   gap: 20px;
 

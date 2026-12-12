@@ -29,6 +29,7 @@ REDES = {
     "facebook.com": "Facebook",
     "fb.com": "Facebook",
     "tiktok.com": "TikTok",
+    "kwai.com": "Kwai",
     "youtube.com": "YouTube",
     "youtu.be": "YouTube",
     "x.com": "X",

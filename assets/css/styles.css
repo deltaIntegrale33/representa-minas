@@ -234,16 +234,7 @@ input:focus-visible,
   cursor: not-allowed;
 }
 
-/* Apresentação e textos auxiliares */
-.apresentacao {
-  padding-block: 40px 36px;
-  border-bottom: 1px solid var(--borda);
-  background: linear-gradient(
-    120deg,
-    var(--branco) 45%,
-    var(--vermelho-claro) 100%
-  );
-}
+/* Textos e componentes compartilhados */
 
 .etiqueta {
   margin-bottom: 18px;
@@ -253,160 +244,11 @@ input:focus-visible,
   letter-spacing: 1.6px;
 }
 
-.apresentacao h1 {
-  max-width: 850px;
-  margin-bottom: 18px;
-  font-size: clamp(1.9rem, 3.4vw, 2.65rem);
-  letter-spacing: -1px;
-}
-
-.apresentacao-texto {
-  max-width: 680px;
-  margin-bottom: 22px;
-  color: var(--texto-secundario);
-  font-size: 1rem;
-}
-
 .texto-auxiliar {
   margin-top: 12px;
   margin-bottom: 0;
   color: var(--texto-secundario);
   font-size: 0.85rem;
-}
-
-.descricao-secao {
-  max-width: 680px;
-  margin-bottom: 12px;
-  color: var(--texto-secundario);
-}
-
-/* Busca da página inicial */
-.secao-busca {
-  padding-block: 40px;
-  border-bottom: 1px solid var(--borda);
-}
-
-.secao-busca h2 {
-  font-size: 1.4rem;
-}
-
-.formulario-busca {
-  max-width: 800px;
-}
-
-.formulario-busca label {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.campo-busca {
-  display: flex;
-  gap: 12px;
-}
-
-.campo-busca input {
-  flex: 1;
-  min-width: 0;
-  min-height: 50px;
-  padding: 12px 16px;
-  border: 1px solid #b8c0cc;
-  border-radius: 7px;
-  background: var(--branco);
-  color: var(--texto);
-}
-
-.campo-busca input:disabled {
-  background: var(--fundo-suave);
-  color: var(--texto-secundario);
-  cursor: not-allowed;
-}
-
-.campo-busca input::placeholder {
-  color: #626a76;
-  opacity: 1;
-}
-
-/* Grupos de cargos */
-.secao-cargos {
-  padding-block: 64px;
-  background: var(--fundo-suave);
-}
-
-.grade-cargos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 32px;
-}
-
-.cartao-cargo {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 30px;
-  border: 1px solid var(--borda);
-  border-top: 4px solid var(--vermelho);
-  border-radius: var(--raio);
-  background: var(--branco);
-}
-
-.categoria-cargo {
-  margin-bottom: 16px;
-  color: var(--texto-secundario);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-}
-
-.cartao-cargo h3 {
-  margin-bottom: 14px;
-  font-size: 1.45rem;
-}
-
-.cartao-cargo p {
-  margin-bottom: 24px;
-  color: var(--texto-secundario);
-}
-
-.cartao-cargo .botao {
-  max-width: 100%;
-  margin-top: auto;
-}
-
-/* Conteúdo educativo e sobre o projeto */
-.secao-educativa,
-.secao-sobre {
-  padding-block: 64px;
-}
-
-.secao-educativa {
-  border-bottom: 1px solid var(--borda);
-}
-
-.secao-educativa .container {
-  padding-left: 28px;
-  border-left: 4px solid var(--vermelho);
-}
-
-.secao-educativa p {
-  max-width: 760px;
-}
-
-.secao-sobre p {
-  max-width: 800px;
-  color: var(--texto-secundario);
-}
-
-.secao-sobre p:last-child {
-  margin-bottom: 0;
-}
-
-/* Página de candidaturas */
-.pagina-candidatos {
-  padding-block: 28px 56px;
-  background: var(--fundo-suave);
 }
 
 .link-voltar {
@@ -416,120 +258,12 @@ input:focus-visible,
   font-weight: 600;
 }
 
-.titulo-listagem {
-  margin-bottom: 28px;
-}
-
-.titulo-listagem h1 {
-  margin-bottom: 14px;
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  letter-spacing: -1px;
-}
-
-.titulo-listagem > p:last-child {
-  max-width: 760px;
-  color: var(--texto-secundario);
-}
-
-/* Filtros */
-.painel-filtros {
-  padding: 24px;
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  background: var(--branco);
-}
-
-.painel-filtros h2 {
-  margin-bottom: 8px;
-  font-size: 1.2rem;
-}
-
-.campos-filtros {
-  display: grid;
-  grid-template-columns:
-    minmax(0, 2fr)
-    minmax(190px, 1fr)
-    minmax(210px, 1fr)
-    auto;
-  align-items: end;
-  gap: 16px;
-  min-width: 0;
-  padding: 0;
-  margin: 20px 0 0;
-  border: 0;
-}
-
-.campos-filtros > *,
-.campo-filtro {
-  min-width: 0;
-}
-
-.campo-filtro label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.campo-filtro input,
-.campo-filtro select {
-  width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  padding: 10px 12px;
-  border: 1px solid #b8c0cc;
-  border-radius: 7px;
-  background: var(--branco);
-  color: var(--texto);
-  font: inherit;
-}
-
-.campo-filtro select {
-  padding-right: 36px;
-}
-
-.campo-filtro input:disabled,
-.campo-filtro select:disabled {
-  background: var(--fundo-suave);
-  color: var(--texto-secundario);
-  opacity: 1;
-  cursor: not-allowed;
-}
-
-/* Resultados e cartões */
-.secao-resultados {
-  margin-top: 32px;
-}
-
-.secao-resultados > h2 {
-  margin-bottom: 8px;
-  font-size: 1.3rem;
-}
-
-#lista-candidatos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
 .cartao-candidatura {
   min-width: 0;
-  padding: 24px;
   border: 1px solid var(--borda);
   border-radius: var(--raio);
   background: var(--branco);
   overflow-wrap: anywhere;
-}
-
-.cartao-candidatura h3 {
-  margin: 0 0 12px;
-  color: var(--texto);
-  font-size: 1.125rem;
-}
-
-.cartao-candidatura p {
-  margin: 0 0 16px;
-  color: var(--texto-secundario);
 }
 
 .resultado-candidatura {
@@ -547,28 +281,6 @@ input:focus-visible,
   color: #245c39;
 }
 
-.estado-listagem {
-  margin-top: 24px;
-  padding: 44px 24px;
-  border: 1px dashed #b8c0cc;
-  border-radius: var(--raio);
-  background: var(--branco);
-  text-align: center;
-}
-
-.estado-listagem h3 {
-  margin-bottom: 12px;
-  font-size: 1.25rem;
-}
-
-.estado-listagem p {
-  max-width: 600px;
-  margin-inline: auto;
-  margin-bottom: 24px;
-  color: var(--texto-secundario);
-}
-
-/* Paginação */
 .paginacao {
   display: flex;
   flex-wrap: wrap;
@@ -576,103 +288,6 @@ input:focus-visible,
   justify-content: center;
   gap: 16px;
   margin-top: 24px;
-}
-
-#indicador-pagina {
-  color: var(--texto-secundario);
-  font-size: 0.9rem;
-}
-
-
-/* Dados da candidatura */
-
-.dados-candidatura {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin: 24px 0 0;
-}
-
-.dados-candidatura > div {
-  min-width: 0;
-}
-
-.dados-candidatura dt {
-  margin-bottom: 8px;
-  color: var(--texto-secundario);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.dados-candidatura dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 600px) {
-  .dados-candidatura {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Votação por município */
-
-.painel-votacao {
-  margin-top: 24px;
-}
-
-.painel-votacao h4 {
-  margin-top: 24px;
-}
-
-.painel-votacao details {
-  margin-top: 24px;
-}
-
-.painel-votacao summary {
-  padding: 12px 0;
-  color: var(--vermelho);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.tabela-votacao-container {
-  max-width: 100%;
-  margin-top: 20px;
-  overflow-x: auto;
-}
-
-.tabela-votacao {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.tabela-votacao caption {
-  padding: 0 0 12px;
-  text-align: left;
-  font-weight: 600;
-}
-
-.tabela-votacao th,
-.tabela-votacao td {
-  padding: 12px;
-  border-bottom: 1px solid var(--borda);
-  text-align: left;
-  vertical-align: top;
-}
-
-.tabela-votacao thead th {
-  background: var(--fundo-suave);
-}
-
-.tabela-votacao tbody th {
-  font-weight: 400;
-}
-
-.tabela-votacao td {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Fotos das candidaturas */
@@ -731,60 +346,6 @@ input:focus-visible,
   background: #89939f;
 }
 
-.cabecalho-cartao-candidatura {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.cabecalho-cartao-candidatura h3,
-.cabecalho-cartao-candidatura h4 {
-  min-width: 0;
-  margin: 0;
-  color: var(--texto);
-  font-size: 1.125rem;
-  overflow-wrap: anywhere;
-}
-
-.cabecalho-perfil {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.foto-candidatura-destaque {
-  width: 160px;
-  height: 200px;
-}
-
-.perfil-textos {
-  min-width: 0;
-}
-
-.perfil-textos h1 {
-  margin-top: 0;
-}
-
-.perfil-textos p {
-  color: var(--texto-secundario);
-  max-width: 760px;
-  margin-bottom: 0;
-}
-
-@media (max-width: 600px) {
-  .cabecalho-perfil {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .foto-candidatura-destaque {
-    width: 120px;
-    height: 150px;
-  }
-}
-
 /* Rodapé */
 .rodape {
   padding-block: 30px;
@@ -811,13 +372,6 @@ input:focus-visible,
   font-size: 1rem;
 }
 
-/* Adaptações por largura de tela */
-@media (max-width: 1000px) {
-  .campos-filtros {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 900px) {
   .cabecalho-conteudo {
     flex-direction: column;
@@ -827,16 +381,6 @@ input:focus-visible,
 
   .navegacao {
     gap: 16px 24px;
-  }
-
-  .apresentacao {
-    padding-block: 36px;
-  }
-}
-
-@media (max-width: 700px) {
-  #lista-candidatos {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -861,54 +405,6 @@ input:focus-visible,
     font-size: 0.8rem;
   }
 
-  .apresentacao {
-    padding-block: 28px;
-  }
-
-  .apresentacao h1 {
-    letter-spacing: -0.8px;
-  }
-
-  .campo-busca {
-    flex-direction: column;
-  }
-
-  .grade-cargos {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .cartao-cargo {
-    padding: 24px;
-  }
-
-  .cartao-cargo .botao,
-  #secao-filtros button {
-    width: 100%;
-  }
-
-  .secao-cargos,
-  .secao-educativa,
-  .secao-sobre {
-    padding-block: 44px;
-  }
-
-  .secao-educativa .container {
-    padding-left: 18px;
-  }
-
-  .campos-filtros {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .painel-filtros {
-    padding: 20px;
-  }
-
-  .estado-listagem {
-    padding: 32px 20px;
-  }
-
   .rodape-conteudo {
     flex-direction: column;
     align-items: flex-start;
@@ -926,47 +422,14 @@ input:focus-visible,
   }
 }
 
-/* Redes sociais e sites */
+/* Botão de detalhes das candidaturas */
 
-.lista-redes-sociais {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
+.cartao-candidatura .botao {
+  gap: 10px;
 }
 
-.lista-redes-sociais li {
-  min-width: 0;
-}
-
-.lista-redes-sociais .link-rede-social {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 4px;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  text-align: left;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.nome-rede-social {
-  font-weight: 700;
-}
-
-.destino-rede-social {
-  color: var(--texto-secundario);
-  font-size: 0.8rem;
-  font-weight: 400;
-}
-
-@media (min-width: 700px) {
-  .lista-redes-sociais {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.cartao-candidatura .botao::after {
+  content: "→";
+  font-size: 1rem;
+  line-height: 1;
 }

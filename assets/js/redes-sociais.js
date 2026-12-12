@@ -53,7 +53,10 @@ const RedesSociaisCandidaturas = (() => {
     aviso.hidden = true;
 
     try {
-      const resposta = await fetch("dados/redes-sociais-2026.json");
+      const resposta = await fetch(
+        "dados/redes-sociais-2026.json",
+        { cache: "no-cache" }
+      );
 
       if (!resposta.ok) {
         throw new Error(

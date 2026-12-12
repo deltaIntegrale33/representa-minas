@@ -1,3 +1,62 @@
+/* Estilos de base desta página */
+.inicio-apresentacao {
+  border-bottom: 1px solid var(--borda);
+  background: linear-gradient(120deg, var(--branco) 45%, var(--vermelho-claro) 100%);
+}
+.apresentacao-texto, .descricao-secao { color: var(--texto-secundario); }
+.descricao-secao { margin-bottom: 12px; }
+.secao-busca, .secao-educativa { border-bottom: 1px solid var(--borda); }
+.secao-educativa p { max-width: 760px; }
+.secao-sobre .etiqueta { color: var(--texto-secundario); }
+.cartao-cargo .botao { max-width: 100%; }
+.inicio-busca .grade-cargos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+@media (max-width: 600px) {
+  .inicio-busca .grade-cargos { gap: 18px; }
+}
+.formulario-busca label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.campo-busca input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #b8c0cc;
+  color: var(--texto);
+}
+.campo-busca input:disabled {
+  background: var(--fundo-suave);
+  color: var(--texto-secundario);
+  cursor: not-allowed;
+}
+.campo-busca input::placeholder {
+  color: #626a76;
+  opacity: 1;
+}
+.cartao-candidatura p {
+  margin: 0 0 16px;
+  color: var(--texto-secundario);
+}
+.cabecalho-cartao-candidatura {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.cabecalho-cartao-candidatura h3,
+.cabecalho-cartao-candidatura h4 {
+  min-width: 0;
+  margin: 0;
+  color: var(--texto);
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
 /*
    REPRESENTA MINAS
    Página inicial

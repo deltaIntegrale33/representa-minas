@@ -1,43 +1,39 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
   <meta
     name="description"
-    content="Consulte os dados de uma candidatura de Minas Gerais nas eleições de 2026."
+    content="Consulte os dados da candidatura, resultado eleitoral, votação por município e redes sociais nas eleições de 2026 em Minas Gerais."
   >
 
   <title>Detalhes da candidatura — Representa Minas</title>
 
-  <link
-    rel="stylesheet"
-    href="assets/css/styles.css?v=20261211-redes1"
-  >
-  <script
-    src="assets/js/fotos.js?v=20261211-fotos2"
-    defer
-  ></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/candidato.css">
 
-  <script
-    src="assets/js/redes-sociais.js?v=20261211-redes1"
-    defer
-  ></script>
-
-  <script
-    src="assets/js/candidato.js?v=20261211-redes1"
-    defer
-  ></script>
-
+  <script src="assets/js/fotos.js" defer></script>
+  <script src="assets/js/redes-sociais.js" defer></script>
+  <script src="assets/js/candidato.js" defer></script>
   <script src="assets/js/votacao.js" defer></script>
 
 </head>
 
 <body>
+
   <a class="pular-conteudo" href="#conteudo">
     Pular para o conteúdo principal
   </a>
+
+  <!-- Aviso institucional -->
 
   <div class="aviso-institucional">
     <div class="container">
@@ -45,154 +41,374 @@
     </div>
   </div>
 
+  <!-- Cabeçalho -->
+
   <header class="cabecalho">
+
     <div class="container cabecalho-conteudo">
-      <a class="marca" href="index.html" aria-label="Representa Minas — início">
-        <span class="marca-simbolo" aria-hidden="true">△</span>
+
+      <a
+        class="marca"
+        href="index.html"
+        aria-label="Representa Minas — início"
+      >
+        <span class="marca-simbolo" aria-hidden="true">
+          △
+        </span>
+
         <span>Representa <strong>Minas</strong></span>
       </a>
 
-      <nav class="navegacao" aria-label="Navegação principal">
-        <a href="index.html#cargos">Explorar candidaturas</a>
-        <a href="index.html#entenda">Entenda os cargos</a>
-        <a href="index.html#sobre">Sobre o projeto</a>
+      <nav
+        class="navegacao"
+        aria-label="Navegação principal"
+      >
+
+        <a href="index.html#cargos">
+          Explorar candidaturas
+        </a>
+
+        <a href="index.html#entenda">
+          Entenda os cargos
+        </a>
+
+        <a href="index.html#sobre">
+          Sobre o projeto
+        </a>
+
       </nav>
+
     </div>
+
   </header>
 
-  <main id="conteudo" class="pagina-candidatos">
+  <main
+    id="conteudo"
+    class="pagina-candidatos pagina-perfil"
+  >
+
     <div class="container">
-      <a id="voltar-listagem" class="link-voltar" href="index.html#cargos">
-        ← Voltar aos cargos
+
+      <!-- Retorno -->
+
+      <a
+        id="voltar-listagem"
+        class="link-voltar"
+        href="index.html#cargos"
+      >
+        ← Voltar às candidaturas
       </a>
 
-      <section class="titulo-listagem" aria-labelledby="nome-candidatura">
-        <p class="etiqueta">MINAS GERAIS · ELEIÇÕES 2026</p>
+      <!-- Identificação da candidatura -->
 
-        <h1 id="nome-candidatura">Detalhes da candidatura</h1>
+      <article class="cartao-perfil">
 
-        <p id="descricao-candidatura">
-          Consulte os dados desta candidatura.
-        </p>
-      </section>
+        <div class="perfil-identificacao">
 
-      <p id="status-candidatura" class="texto-auxiliar" role="status">
-        Carregando candidatura…
-      </p>
+          <p class="etiqueta">
+            MINAS GERAIS · ELEIÇÕES 2026
+          </p>
 
-      <section
-        id="detalhes-candidatura"
-        class="cartao-candidatura"
-        aria-labelledby="titulo-dados"
-        hidden
-      >
-        <h2 id="titulo-dados">Dados da candidatura</h2>
+          <h1 id="nome-candidatura">
+            Detalhes da candidatura
+          </h1>
 
-        <dl class="dados-candidatura">
-          <div>
-            <dt>Nome completo</dt>
-            <dd id="dado-nome"></dd>
-          </div>
+          <p id="descricao-candidatura">
+            Consulte as informações desta candidatura.
+          </p>
 
-          <div>
-            <dt>Nome na urna</dt>
-            <dd id="dado-nome-urna"></dd>
-          </div>
-
-          <div>
-            <dt>Cargo disputado</dt>
-            <dd id="dado-cargo"></dd>
-          </div>
-
-          <div>
-            <dt>Partido na eleição</dt>
-            <dd id="dado-partido"></dd>
-          </div>
-
-          <div>
-            <dt>Número na urna</dt>
-            <dd id="dado-numero"></dd>
-          </div>
-
-          <div>
-            <dt>Resultado eleitoral</dt>
-            <dd>
-              <span
-                id="dado-resultado"
-                class="resultado-candidatura"
-              ></span>
-            </dd>
-          </div>
-
-          <div>
-            <dt>Ano da eleição</dt>
-            <dd id="dado-ano"></dd>
-          </div>
-
-          <div>
-            <dt>Estado</dt>
-            <dd id="dado-estado"></dd>
-          </div>
-        </dl>
-      </section>
-      
-      <section
-        id="secao-redes-sociais"
-        class="secao-resultados cartao-candidatura"
-        aria-labelledby="titulo-redes-sociais"
-        hidden
-      >
-        <h2 id="titulo-redes-sociais">Redes sociais e sites</h2>
-
-        <p class="texto-auxiliar">
-          Endereços declarados à Justiça Eleitoral na eleição de 2026.
-          Os links abrem em nova aba.
-        </p>
+        </div>
 
         <p
-          id="aviso-redes-sociais"
+          id="status-candidatura"
           class="texto-auxiliar"
           role="status"
-          hidden
         ></p>
 
-        <ul
-          id="lista-redes-sociais"
-          class="lista-redes-sociais"
-          role="list"
+        <!-- Informações eleitorais -->
+
+        <section
+          id="detalhes-candidatura"
+          class="perfil-informacoes"
+          aria-labelledby="titulo-dados"
           hidden
-        ></ul>
-      </section>
-      
+        >
+
+          <h2 id="titulo-dados">
+            Dados da candidatura
+          </h2>
+
+          <dl class="dados-candidatura">
+
+            <div>
+              <dt>Nome completo</dt>
+              <dd id="dado-nome"></dd>
+            </div>
+
+            <div>
+              <dt>Nome na urna</dt>
+              <dd id="dado-nome-urna"></dd>
+            </div>
+
+            <div>
+              <dt>Partido na eleição</dt>
+              <dd id="dado-partido"></dd>
+            </div>
+
+            <div>
+              <dt>Número na urna</dt>
+              <dd id="dado-numero"></dd>
+            </div>
+
+            <div>
+              <dt>Cargo disputado</dt>
+              <dd id="dado-cargo"></dd>
+            </div>
+
+            <div>
+              <dt>Resultado eleitoral</dt>
+
+              <dd>
+                <span
+                  id="dado-resultado"
+                  class="resultado-candidatura"
+                ></span>
+              </dd>
+            </div>
+
+            <div>
+              <dt>Ano da eleição</dt>
+              <dd id="dado-ano"></dd>
+            </div>
+
+            <div>
+              <dt>Estado</dt>
+              <dd id="dado-estado"></dd>
+            </div>
+
+          </dl>
+
+        </section>
+
+      </article>
+
+      <!-- Votação por município -->
+
       <section
         id="secao-votacao"
-        class="secao-resultados"
+        class="secao-resultados perfil-votacao"
         aria-labelledby="titulo-votacao"
         hidden
       >
-        <h2 id="titulo-votacao">Votação por município</h2>
 
-        <p id="status-votacao" class="texto-auxiliar" role="status"></p>
+        <div class="perfil-titulo-secao">
+
+          <div class="perfil-icone">
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+
+              <path d="M3 3v18h18"></path>
+              <path d="M8 16v-5"></path>
+              <path d="M13 16V6"></path>
+              <path d="M18 16V9"></path>
+
+            </svg>
+
+          </div>
+
+          <h2 id="titulo-votacao">
+            Votação por município
+          </h2>
+
+        </div>
+
+        <p
+          id="status-votacao"
+          class="texto-auxiliar"
+          role="status"
+        ></p>
 
         <div id="conteudo-votacao"></div>
+
       </section>
 
-      <noscript>
+      <!-- Redes sociais -->
+
+      <section
+        id="secao-redes-sociais"
+        class="secao-resultados perfil-redes"
+        aria-labelledby="titulo-redes-sociais"
+        hidden
+      >
+
+        <details class="perfil-redes-expansivel">
+
+          <summary class="perfil-redes-cabecalho">
+
+            <span class="perfil-redes-identificacao">
+
+              <span class="perfil-icone">
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+
+                  <circle
+                    cx="18"
+                    cy="5"
+                    r="3"
+                  ></circle>
+
+                  <circle
+                    cx="6"
+                    cy="12"
+                    r="3"
+                  ></circle>
+
+                  <circle
+                    cx="18"
+                    cy="19"
+                    r="3"
+                  ></circle>
+
+                  <path d="m8.6 10.5 6.8-4"></path>
+                  <path d="m8.6 13.5 6.8 4"></path>
+
+                </svg>
+
+              </span>
+
+              <span id="titulo-redes-sociais">
+                Redes sociais e sites
+              </span>
+
+            </span>
+
+            <svg
+              class="perfil-seta"
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+
+          </summary>
+
+          <div class="perfil-redes-conteudo">
+
+            <p class="texto-auxiliar">
+
+              Endereços declarados à Justiça Eleitoral
+              nas eleições de 2026. Os links abrem em
+              uma nova aba.
+
+            </p>
+
+            <p
+              id="aviso-redes-sociais"
+              class="texto-auxiliar"
+              role="status"
+              hidden
+            ></p>
+
+            <ul
+              id="lista-redes-sociais"
+              class="lista-redes-sociais"
+              role="list"
+              hidden
+            ></ul>
+
+          </div>
+
+        </details>
+
+      </section>
+
+      <!-- Fonte -->
+
+      <div class="perfil-fonte">
+
         <p>
-          Ative o JavaScript no navegador para consultar os dados da candidatura.
+          Fonte dos dados eleitorais
+          —
+          <a
+            href="https://dadosabertos.tse.jus.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Tribunal Superior Eleitoral (TSE)
+            <span class="somente-leitor">
+              (abre em nova aba)
+            </span>
+          </a>
         </p>
+
+      </div>
+
+      <noscript>
+
+        <p>
+          Ative o JavaScript para consultar os dados
+          desta candidatura.
+        </p>
+
       </noscript>
+
     </div>
+
   </main>
 
+  <!-- Rodapé -->
+
   <footer class="rodape">
+
     <div class="container rodape-conteudo">
-      <p><strong>Representa Minas</strong></p>
-      <p>Projeto independente e apartidário.</p>
+
       <p>
-        <a href="index.html#sobre">Sobre o projeto</a>
+        <strong>Representa Minas</strong>
       </p>
+
+      <p>
+        Projeto independente e apartidário.
+      </p>
+
+      <p>
+        <a href="index.html#sobre">
+          Sobre o projeto
+        </a>
+      </p>
+
     </div>
+
   </footer>
+
 </body>
 </html>

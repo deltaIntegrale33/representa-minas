@@ -1,0 +1,793 @@
+/* Estilos de base desta página */
+.dados-candidatura dd { overflow-wrap: anywhere; }
+.painel-votacao { overflow-wrap: anywhere; }
+.painel-votacao p { color: var(--texto-secundario); }
+.tabela-votacao caption, .tabela-votacao th { text-align: left; }
+.tabela-votacao td { white-space: nowrap; }
+.perfil-redes .link-rede-social {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* 
+   REPRESENTA MINAS
+   Perfil individual da candidatura
+ */
+
+/* Estrutura geral */
+
+.pagina-perfil {
+  padding-block: 28px 48px;
+  background: var(--fundo-suave);
+}
+
+.pagina-perfil .link-voltar {
+  margin-bottom: 24px;
+}
+
+.pagina-perfil .secao-resultados {
+  margin-top: 32px;
+}
+
+
+/* 
+   Cartão principal
+ */
+
+.cartao-perfil {
+  padding: 32px;
+
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--vermelho);
+  border-radius: var(--raio);
+
+  background: var(--branco);
+}
+
+.perfil-identificacao .etiqueta {
+  margin-bottom: 22px;
+}
+
+.pagina-perfil .cabecalho-perfil {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.pagina-perfil .foto-candidatura-destaque {
+  flex-shrink: 0;
+
+  width: 144px;
+  height: 180px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+
+  background: var(--fundo-suave);
+}
+
+.pagina-perfil .foto-candidatura-destaque img {
+  object-fit: contain;
+}
+
+.pagina-perfil .perfil-textos {
+  min-width: 0;
+}
+
+.pagina-perfil #nome-candidatura {
+  margin: 0 0 12px;
+
+  color: var(--texto);
+
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+
+  overflow-wrap: anywhere;
+}
+
+.pagina-perfil #descricao-candidatura {
+  margin: 0;
+
+  color: var(--texto-secundario);
+
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.pagina-perfil #status-candidatura:empty {
+  display: none;
+}
+
+
+/* 
+   Informações eleitorais
+ */
+
+.perfil-informacoes {
+  margin-top: 28px;
+  padding-top: 24px;
+
+  border-top: 1px solid var(--borda);
+}
+
+.perfil-informacoes h2 {
+  margin-bottom: 22px;
+
+  color: var(--texto);
+
+  font-size: 1.25rem;
+  letter-spacing: -0.3px;
+}
+
+.perfil-informacoes .dados-candidatura {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 26px 24px;
+
+  margin: 0;
+}
+
+.perfil-informacoes .dados-candidatura > div {
+  min-width: 0;
+}
+
+.perfil-informacoes .dados-candidatura dt {
+  margin-bottom: 6px;
+
+  color: var(--texto-secundario);
+
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.perfil-informacoes .dados-candidatura dd {
+  margin: 0;
+
+  color: var(--texto);
+
+  font-size: 0.97rem;
+  font-weight: 500;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.perfil-informacoes #dado-partido,
+.perfil-informacoes #dado-numero {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.perfil-informacoes .resultado-candidatura {
+  display: inline-block;
+
+  max-width: 100%;
+  padding: 6px 10px;
+
+  border-radius: 6px;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* 
+   Títulos e ícones
+ */
+
+.perfil-titulo-secao {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 18px;
+}
+
+.perfil-titulo-secao h2 {
+  margin: 0;
+
+  font-size: 1.35rem;
+  letter-spacing: -0.3px;
+}
+
+.perfil-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 10px;
+
+  background: var(--vermelho-claro);
+  color: var(--vermelho);
+}
+
+.perfil-icone svg {
+  width: 23px;
+  height: 23px;
+}
+
+
+/* 
+   Votação
+ */
+
+.perfil-votacao {
+  min-width: 0;
+}
+
+.perfil-votacao #status-votacao:empty {
+  display: none;
+}
+
+.perfil-votacao .painel-votacao {
+  min-width: 0;
+
+  margin-top: 16px;
+  padding: 28px;
+
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+
+  background: var(--branco);
+}
+
+.perfil-votacao .painel-votacao h3 {
+  margin-bottom: 20px;
+
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.perfil-votacao .painel-votacao h4 {
+  margin: 24px 0 12px;
+
+  color: var(--texto);
+
+  font-size: 1rem;
+}
+
+.perfil-votacao .painel-votacao p {
+  line-height: 1.6;
+}
+
+
+/* Totalizadores de votos */
+
+.perfil-votacao .dados-candidatura {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+
+  margin: 0 0 24px;
+}
+
+.perfil-votacao .dados-candidatura > div {
+  min-width: 0;
+
+  padding: 20px;
+
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+
+  background: var(--fundo-suave);
+}
+
+.perfil-votacao .dados-candidatura dt {
+  margin-bottom: 8px;
+
+  color: var(--texto-secundario);
+
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.perfil-votacao .dados-candidatura dd {
+  margin: 0;
+
+  color: var(--texto);
+
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.perfil-votacao .dados-candidatura > div:last-child dd {
+  color: var(--vermelho);
+}
+
+
+/* Destinação dos votos */
+
+.perfil-votacao .painel-votacao ul {
+  margin: 0 0 20px;
+  padding-left: 22px;
+}
+
+.perfil-votacao .painel-votacao li {
+  margin-bottom: 8px;
+
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+}
+
+.perfil-votacao .painel-votacao li::marker {
+  color: var(--vermelho);
+}
+
+
+/* 
+   Tabela de votação
+ */
+
+.perfil-votacao .tabela-votacao-container {
+  max-width: 100%;
+
+  margin-top: 24px;
+
+  overflow-x: auto;
+}
+
+.perfil-votacao .tabela-votacao {
+  width: 100%;
+  min-width: 640px;
+
+  border-collapse: collapse;
+
+  font-size: 0.9rem;
+}
+
+.perfil-votacao .tabela-votacao caption {
+  padding-bottom: 16px;
+
+  color: var(--texto);
+
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.perfil-votacao .tabela-votacao thead th {
+  padding: 14px 16px;
+
+  border-bottom: 1px solid var(--borda);
+
+  background: var(--fundo-suave);
+  color: var(--texto-secundario);
+
+  font-size: 0.82rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.perfil-votacao .tabela-votacao tbody th,
+.perfil-votacao .tabela-votacao tbody td {
+  padding: 14px 16px;
+
+  border-bottom: 1px solid var(--borda);
+
+  vertical-align: middle;
+}
+
+.perfil-votacao .tabela-votacao tbody th {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.perfil-votacao .tabela-votacao td,
+.perfil-votacao .tabela-votacao thead th:not(:first-child) {
+  text-align: right;
+}
+
+.perfil-votacao .tabela-votacao tbody td {
+  font-variant-numeric: tabular-nums;
+}
+
+.perfil-votacao .tabela-votacao tbody td:last-child {
+  color: var(--vermelho-escuro);
+  font-weight: 700;
+}
+
+.perfil-votacao .tabela-votacao tbody tr:hover {
+  background: var(--vermelho-claro);
+}
+
+.perfil-votacao .tabela-votacao tbody tr:last-child th,
+.perfil-votacao .tabela-votacao tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+
+/* Consultar todos os municípios */
+
+.perfil-votacao .painel-votacao details {
+  margin-top: 24px;
+
+  border-top: 1px solid var(--borda);
+}
+
+.perfil-votacao .painel-votacao summary {
+  padding: 20px 0 0;
+
+  color: var(--vermelho);
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.perfil-votacao .painel-votacao summary:hover {
+  color: var(--vermelho-escuro);
+  text-decoration: underline;
+}
+
+.perfil-votacao .painel-votacao summary:focus-visible {
+  outline: 3px solid #175fc2;
+  outline-offset: 4px;
+}
+
+
+/* 
+   Redes sociais
+ */
+
+.perfil-redes {
+  overflow: hidden;
+
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+
+  background: var(--branco);
+}
+
+.perfil-redes-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 20px 24px;
+
+  color: var(--texto);
+
+  font-size: 1.15rem;
+  font-weight: 700;
+
+  list-style: none;
+  cursor: pointer;
+
+  transition: background-color 160ms ease;
+}
+
+.perfil-redes-cabecalho::-webkit-details-marker {
+  display: none;
+}
+
+.perfil-redes-cabecalho:hover {
+  background: var(--fundo-suave);
+}
+
+.perfil-redes-cabecalho:focus-visible {
+  outline: 3px solid #175fc2;
+  outline-offset: -4px;
+}
+
+.perfil-redes-identificacao {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.perfil-seta {
+  flex-shrink: 0;
+  color: var(--vermelho);
+
+  transition: transform 180ms ease;
+}
+
+.perfil-redes-expansivel[open] .perfil-seta {
+  transform: rotate(180deg);
+}
+
+.perfil-redes-expansivel[open] .perfil-redes-cabecalho {
+  border-bottom: 1px solid var(--borda);
+}
+
+.perfil-redes-conteudo {
+  padding: 24px;
+}
+
+.perfil-redes-conteudo .texto-auxiliar {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.perfil-redes .lista-redes-sociais {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.perfil-redes .lista-redes-sociais li {
+  min-width: 0;
+}
+
+.perfil-redes .link-rede-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+
+  width: 100%;
+  height: 100%;
+  min-height: 76px;
+
+  padding: 14px 16px;
+
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+
+  text-align: left;
+}
+
+.perfil-redes .nome-rede-social {
+  color: var(--vermelho);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.perfil-redes .destino-rede-social {
+  max-width: 100%;
+
+  color: var(--texto-secundario);
+
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* 
+   Fonte dos dados
+ */
+
+.perfil-fonte {
+  margin-top: 28px;
+
+  color: var(--texto-secundario);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.perfil-fonte p {
+  margin: 0;
+}
+
+
+/* 
+   Tablets
+ */
+
+@media (max-width: 1000px) {
+
+  .perfil-informacoes .dados-candidatura {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .perfil-redes .lista-redes-sociais {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* 
+   Telas intermediárias
+ */
+
+@media (max-width: 800px) {
+
+  .cartao-perfil {
+    padding: 24px;
+  }
+
+  .pagina-perfil .foto-candidatura-destaque {
+    width: 120px;
+    height: 150px;
+  }
+
+  .pagina-perfil .cabecalho-perfil {
+    gap: 22px;
+  }
+
+  .perfil-votacao .painel-votacao {
+    padding: 22px;
+  }
+
+}
+
+
+/* 
+   Celulares
+ */
+
+@media (max-width: 600px) {
+
+  .pagina-perfil {
+    padding-block: 22px 36px;
+  }
+
+  .pagina-perfil .secao-resultados {
+    margin-top: 24px;
+  }
+
+  .cartao-perfil {
+    padding: 20px;
+  }
+
+  .perfil-identificacao .etiqueta {
+    margin-bottom: 18px;
+    font-size: 0.7rem;
+  }
+
+  .pagina-perfil .cabecalho-perfil {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .pagina-perfil .foto-candidatura-destaque {
+    width: 90px;
+    height: 113px;
+  }
+
+  .pagina-perfil #nome-candidatura {
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+    letter-spacing: -0.4px;
+  }
+
+  .pagina-perfil #descricao-candidatura {
+    font-size: 0.875rem;
+  }
+
+  .perfil-informacoes {
+    margin-top: 22px;
+    padding-top: 20px;
+  }
+
+  .perfil-informacoes h2 {
+    margin-bottom: 20px;
+    font-size: 1.15rem;
+  }
+
+  .perfil-informacoes .dados-candidatura {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .perfil-informacoes .dados-candidatura dt {
+    margin-bottom: 4px;
+  }
+
+  .perfil-informacoes .dados-candidatura dd {
+    font-size: 0.95rem;
+  }
+
+  .perfil-titulo-secao {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .perfil-titulo-secao h2 {
+    font-size: 1.2rem;
+  }
+
+  .perfil-icone {
+    width: 38px;
+    height: 38px;
+  }
+
+  .perfil-icone svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .perfil-votacao .painel-votacao {
+    padding: 18px;
+  }
+
+  .perfil-votacao .dados-candidatura {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .perfil-votacao .dados-candidatura > div {
+    padding: 16px;
+  }
+
+  .perfil-votacao .tabela-votacao {
+    font-size: 0.85rem;
+  }
+
+  .perfil-votacao .tabela-votacao th,
+  .perfil-votacao .tabela-votacao td {
+    padding: 12px;
+  }
+
+  .perfil-redes-cabecalho {
+    padding: 16px;
+    font-size: 1rem;
+  }
+
+  .perfil-redes-conteudo {
+    padding: 16px;
+  }
+
+  .perfil-redes .lista-redes-sociais {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+}
+
+
+/* Celulares pequenos */
+
+@media (max-width: 360px) {
+
+  .pagina-perfil .cabecalho-perfil {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pagina-perfil .foto-candidatura-destaque {
+    width: 100px;
+    height: 125px;
+  }
+
+}
+
+
+/* 
+   Acessibilidade
+ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .perfil-seta,
+  .perfil-redes-cabecalho {
+    transition: none;
+  }
+
+}
