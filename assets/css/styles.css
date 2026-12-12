@@ -157,14 +157,27 @@ input:focus-visible,
   text-decoration: none;
 }
 
-.marca strong,
-.marca-simbolo {
+.marca strong {
   color: var(--vermelho);
 }
 
-.marca-simbolo {
-  font-size: 2.6rem;
-  line-height: 1;
+.marca-logo {
+  display: block;
+  flex-shrink: 0;
+
+  width: 56px;
+  height: 56px;
+
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+
+  .marca-logo {
+    width: 46px;
+    height: 46px;
+  }
+
 }
 
 .navegacao {
