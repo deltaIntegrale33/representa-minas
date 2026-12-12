@@ -224,7 +224,6 @@ async function iniciarDetalhes() {
     if (!candidatura) {
       mostrarMensagem(
         "Candidatura não encontrada",
-        "O identificador informado não consta nesta base. " +
         "Volte à listagem e escolha uma candidatura."
       );
       return;
@@ -236,8 +235,7 @@ async function iniciarDetalhes() {
 
     mostrarMensagem(
       "Não foi possível carregar os dados",
-      "Confira se o servidor local está funcionando e se o arquivo " +
-      "de dados está disponível. Depois, recarregue a página."
+      "Atualize a página ou tente novamente em instantes."
     );
   }
 }

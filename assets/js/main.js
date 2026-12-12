@@ -8,14 +8,6 @@
     "deputado-estadual": "dados/deputado-estadual-2026.json",
   };
 
-  const nomesCargos = {
-    GOVERNADOR: "Governador",
-    "VICE-GOVERNADOR": "Vice-governador",
-    SENADOR: "Senador",
-    "DEPUTADO FEDERAL": "Deputado federal",
-    "DEPUTADO ESTADUAL": "Deputado estadual",
-  };
-
   const campo = document.getElementById("busca-nome");
   const formulario = campo.closest("form");
   const botao = formulario.querySelector('button[type="submit"]');
@@ -75,20 +67,6 @@
   aviso.textContent =
     "Pesquise pelo nome completo ou nome na urna, em todos os cargos e resultados.";
 
-  function normalizar(texto) {
-    return String(texto ?? "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLocaleLowerCase("pt-BR")
-      .trim();
-  }
-
-  function criarParagrafo(texto) {
-    const elemento = document.createElement("p");
-    elemento.textContent = texto;
-    return elemento;
-  }
-
   async function carregarBases() {
     if (baseCompleta !== null) {
       return baseCompleta;
@@ -135,65 +113,11 @@
   }
 
   function criarCartao(candidatura) {
-    const cartao = document.createElement("article");
-    cartao.className = "cartao-candidatura";
-
-    const nome =
-      candidatura.nomeUrna ||
-      candidatura.nome ||
-      "Nome não informado";
-
-    const nomeElemento = document.createElement("h4");
-    nomeElemento.textContent = nome;
-
-    const cargo =
-      nomesCargos[candidatura.cargoDescricao] ||
-      candidatura.cargoDescricao ||
-      "Cargo não informado";
-
-    const partido = candidatura.partido || "Partido não informado";
-    const numero = candidatura.numero || "Não informado";
-
-    const resultado = document.createElement("span");
-    resultado.className = "resultado-candidatura";
-
-    resultado.textContent =
-      candidatura.resultado === "ELEITO POR QP"
-        ? "ELEITO POR QUOCIENTE PARTIDÁRIO"
-        : candidatura.resultado || "Sem resultado informado";
-
-    if (candidatura.grupoResultado === "eleitos") {
-      resultado.classList.add("resultado-eleito");
-    }
-
-    const parametros = new URLSearchParams({
-      cargo: candidatura.cargo,
-      id: candidatura.id,
+    return Cartoes.criar(candidatura, {
       origem: "busca",
       busca: termoAtual,
       paginaBusca: String(paginaAtual),
     });
-
-    const link = document.createElement("a");
-    link.href = `candidato.html?${parametros.toString()}`;
-    link.className = "botao botao-secundario";
-    link.textContent = "Ver detalhes";
-    link.setAttribute("aria-label", `Ver detalhes de ${nome}`);
-
-    const areaLink = document.createElement("div");
-    areaLink.append(link);
-
-    cartao.append(
-      nomeElemento,
-      criarParagrafo(cargo),
-      criarParagrafo(`${partido} · Número: ${numero}`),
-      resultado,
-      areaLink
-    );
-
-    FotosCandidaturas.adicionarAoCartao(cartao, candidatura);
-
-    return cartao;
   }
 
   function renderizarResultados() {
@@ -244,7 +168,7 @@
   async function pesquisar(paginaDesejada = 1, moverFoco = true) {
     const termo = campo.value.trim();
 
-    if (!normalizar(termo)) {
+    if (!Cartoes.normalizar(termo)) {
       campo.setCustomValidity("Digite um nome para pesquisar.");
       campo.reportValidity();
       return;
@@ -269,11 +193,11 @@
 
     try {
       const candidaturas = await carregarBases();
-      const termos = normalizar(termoAtual).split(/\s+/);
+      const termos = Cartoes.normalizar(termoAtual).split(/\s+/);
 
       resultados = candidaturas.filter((candidatura) => {
-        const nomeCompleto = normalizar(candidatura.nome);
-        const nomeUrna = normalizar(candidatura.nomeUrna);
+        const nomeCompleto = Cartoes.normalizar(candidatura.nome);
+        const nomeUrna = Cartoes.normalizar(candidatura.nomeUrna);
 
         return (
           termos.every((parte) => nomeCompleto.includes(parte)) ||
@@ -300,8 +224,7 @@
 
       resultados = [];
       resumo.textContent =
-        "Não foi possível consultar todas as bases. " +
-        "Confira o servidor local e tente buscar novamente.";
+        "Não foi possível concluir a busca. Tente novamente em instantes.";
     } finally {
       campo.disabled = false;
       botao.disabled = false;
@@ -352,7 +275,7 @@
 
   const buscaInicial = parametrosIniciais.get("busca");
 
-  if (buscaInicial && normalizar(buscaInicial)) {
+  if (buscaInicial && Cartoes.normalizar(buscaInicial)) {
     campo.value = buscaInicial;
 
     pesquisar(

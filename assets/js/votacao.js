@@ -289,7 +289,7 @@
 
     const sumario = criarElemento(
       "summary",
-      `Consultar todos os municípios presentes na base (${municipios.length})`
+      `Consultar todos os municípios (${municipios.length})`
     );
 
     expansivel.append(sumario);
@@ -350,7 +350,7 @@
 
       if (!registro || registro.cargo !== cargo) {
         status.textContent =
-          "Esta candidatura não foi localizada no índice de votação.";
+          "Os dados de votação desta candidatura não estão disponíveis.";
         return;
       }
 

@@ -59,14 +59,6 @@ let candidaturas = [];
 let candidaturasFiltradas = [];
 let paginaAtual = 1;
 
-function normalizar(texto) {
-  return String(texto ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase("pt-BR")
-    .trim();
-}
-
 function obterParametrosConsulta() {
   const parametros = new URLSearchParams({
     cargo: cargoSelecionado,
@@ -134,78 +126,8 @@ function habilitarFiltros(habilitar) {
     });
 }
 
-function criarParagrafo(texto) {
-  const paragrafo = document.createElement("p");
-  paragrafo.textContent = texto;
-  return paragrafo;
-}
-
 function criarCartao(candidatura) {
-  const cartao = document.createElement("article");
-  cartao.className = "cartao-candidatura";
-
-  const nome =
-    candidatura.nomeUrna || candidatura.nome || "Nome não informado";
-
-  const titulo = document.createElement("h3");
-  titulo.textContent = nome;
-  cartao.append(titulo);
-
-  if (candidatura.cargo === "governo") {
-    const nomesCargos = {
-      GOVERNADOR: "Governador",
-      "VICE-GOVERNADOR": "Vice-governador",
-    };
-
-    const descricaoCargo =
-      nomesCargos[candidatura.cargoDescricao] ||
-      candidatura.cargoDescricao ||
-      "Cargo não informado";
-
-    cartao.append(criarParagrafo(descricaoCargo));
-  }
-
-  const partido = candidatura.partido || "Partido não informado";
-  const numero = candidatura.numero || "Não informado";
-
-  cartao.append(criarParagrafo(`${partido} · Número: ${numero}`));
-
-  const resultado = document.createElement("span");
-  resultado.className = "resultado-candidatura";
-
-  resultado.textContent =
-    candidatura.resultado === "ELEITO POR QP"
-      ? "ELEITO POR QUOCIENTE PARTIDÁRIO"
-      : candidatura.resultado || "Sem resultado informado";
-
-  if (candidatura.grupoResultado === "eleitos") {
-    resultado.classList.add("resultado-eleito");
-  }
-
-  cartao.append(resultado);
-
-  const parametrosDetalhes = obterParametrosConsulta();
-  parametrosDetalhes.set("cargo", candidatura.cargo);
-  parametrosDetalhes.set("id", candidatura.id);
-
-  const linkDetalhes = document.createElement("a");
-  linkDetalhes.href =
-    `candidato.html?${parametrosDetalhes.toString()}`;
-
-  linkDetalhes.className = "botao botao-secundario";
-  linkDetalhes.textContent = "Ver detalhes";
-  linkDetalhes.setAttribute(
-    "aria-label",
-    `Ver detalhes de ${nome}`
-  );
-
-  const areaDetalhes = document.createElement("div");
-  areaDetalhes.append(linkDetalhes);
-  cartao.append(areaDetalhes);
-
-  FotosCandidaturas.adicionarAoCartao(cartao, candidatura);
-
-  return cartao;
+  return Cartoes.criar(candidatura, obterParametrosConsulta());
 }
 
 function preencherPartidos() {
@@ -227,14 +149,14 @@ function preencherPartidos() {
 }
 
 function aplicarFiltros(paginaDesejada = 1) {
-  const nome = normalizar(elementos.nome.value);
+  const nome = Cartoes.normalizar(elementos.nome.value);
   const partido = elementos.partido.value;
   const resultado = elementos.resultado.value;
 
   candidaturasFiltradas = candidaturas.filter((candidatura) => {
     const correspondeNome =
-      normalizar(candidatura.nomeUrna).includes(nome) ||
-      normalizar(candidatura.nome).includes(nome);
+      Cartoes.normalizar(candidatura.nomeUrna).includes(nome) ||
+      Cartoes.normalizar(candidatura.nome).includes(nome);
 
     const correspondePartido =
       !partido || candidatura.partido === partido;
@@ -307,8 +229,9 @@ function renderizarPagina() {
   elementos.estado.hidden = true;
 
   elementos.resumo.textContent =
-    `Exibindo ${inicio + 1}–${fim} de ${total} candidaturas encontradas. ` +
-    `Total da base: ${candidaturas.length}.`;
+    total === 1
+      ? "1 candidatura encontrada."
+      : `Exibindo ${inicio + 1}–${fim} de ${total} candidaturas encontradas.`;
 
   paginacao.painel.hidden = totalPaginas <= 1;
   paginacao.indicador.textContent =
@@ -393,7 +316,7 @@ async function iniciar() {
     elementos.titulo.textContent = "Candidaturas";
     elementos.descricao.textContent =
       "Escolha um cargo na página inicial para consultar as candidaturas.";
-    elementos.resumo.textContent = "Nenhuma base carregada.";
+    elementos.resumo.textContent = "";
 
     mostrarEstado(
       "Selecione um cargo",
@@ -412,18 +335,18 @@ async function iniciar() {
   if (!cargo.arquivo) {
     elementos.avisoFiltros.textContent =
       "Os filtros estarão disponíveis quando os dados forem carregados.";
-    elementos.resumo.textContent = "Nenhuma base carregada.";
+    elementos.resumo.textContent = "";
 
     mostrarEstado(
       "Dados ainda não disponíveis",
-      "A base deste cargo ainda não foi adicionada ao site."
+      "Escolha outro cargo ou tente novamente mais tarde."
     );
     return;
   }
 
   elementos.avisoFiltros.textContent = "Carregando filtros.";
   elementos.resumo.textContent = "Carregando candidaturas.";
-  mostrarEstado("Carregando dados", "Aguarde a leitura da base.");
+  elementos.estado.hidden = true;
 
   try {
     const resposta = await fetch(cargo.arquivo);
@@ -465,12 +388,11 @@ async function iniciar() {
     paginacao.painel.hidden = true;
 
     elementos.avisoFiltros.textContent = "Filtros indisponíveis.";
-    elementos.resumo.textContent = "Não foi possível carregar a base.";
+    elementos.resumo.textContent = "";
 
     mostrarEstado(
       "Não foi possível carregar os dados",
-      "Abra o site pelo servidor local e confira se o arquivo " +
-      `${cargo.arquivo} existe. Depois, atualize a página.`
+      "Atualize a página ou tente novamente em instantes."
     );
   }
 }
