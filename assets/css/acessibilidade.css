@@ -1,0 +1,115 @@
+body { font-size: 1rem; }
+
+.aviso-institucional .container:has(.leitura) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.leitura {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+.leitura button {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--texto);
+  font-size: .8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.leitura button:hover, .leitura button:focus-visible {
+  color: var(--vermelho);
+  border-color: currentColor;
+  background: var(--branco);
+}
+.leitura button[aria-disabled="true"] {
+  color: var(--texto-secundario);
+  border-color: var(--borda);
+  border-style: dashed;
+  cursor: default;
+}
+.leitura button[aria-pressed="true"] {
+  color: #000;
+  background: #ffeb57;
+  border-color: #ffeb57;
+}
+.leitura button:focus-visible { outline-offset: 1px; }
+
+@media (max-width: 800px) {
+  .aviso-institucional .container:has(.leitura) {
+    flex-direction: column;
+    justify-content: center;
+  }
+  .leitura button { min-height: 40px; min-width: 40px; }
+}
+
+.texto-ampliado :is(.marca, .navegacao, .cabecalho-conteudo,
+  .campo-busca, .cabecalho-perfil, .inicio-cabecalho-cargo) {
+  flex-wrap: wrap;
+}
+.texto-ampliado :is(.container, .botao, .campo-filtro, .marca) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.texto-ampliado .pagina-listagem .campos-filtros .botao {
+  white-space: normal;
+}
+.texto-ampliado .pagina-listagem .campos-filtros,
+.texto-ampliado .perfil-informacoes .dados-candidatura {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.texto-ampliado .inicio-busca .campo-busca input {
+  flex-basis: min(100%, 16rem);
+}
+@media (max-width: 600px) {
+  .texto-ampliado .inicio-busca .campo-busca input { flex: none; }
+  .texto-ampliado .pagina-listagem .cartao-candidatura,
+  .texto-ampliado .pagina-listagem .paginacao {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .texto-ampliado .pagina-listagem .cartao-candidatura > .resultado-candidatura {
+    align-self: flex-start;
+  }
+}
+
+html.alto-contraste {
+  color-scheme: dark;
+  --branco: #000;
+  --fundo-suave: #101010;
+  --texto: #fff;
+  --texto-secundario: #fff;
+  --vermelho: #ffeb57;
+  --vermelho-escuro: #fff;
+  --vermelho-claro: #252525;
+  --borda: #fff;
+}
+.alto-contraste .marca-logo { background: white; border-radius: 4px; }
+.alto-contraste :is(input, select, .botao, .resultado-candidatura) {
+  border: 1px solid white !important;
+  color: white !important;
+  background: black !important;
+}
+.alto-contraste input::placeholder { color: #ddd; opacity: 1; }
+.alto-contraste :is(.botao-primario, .botao:hover, .resultado-eleito) {
+  color: black !important;
+  background: #ffeb57 !important;
+}
+.alto-contraste .botao:hover * { color: inherit !important; }
+.alto-contraste .botao:disabled {
+  color: #ccc !important;
+  background: #222 !important;
+  border-style: dashed !important;
+}
+.alto-contraste a:not(.botao) { text-decoration: underline; }
+.alto-contraste :focus-visible { outline-color: #00ffff !important; }
